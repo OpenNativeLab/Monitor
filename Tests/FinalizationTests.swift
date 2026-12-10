@@ -4,6 +4,52 @@ import SQLite3
 import XCTest
 
 final class FinalizationTests: XCTestCase {
+    func testSupportedSystemLanguagesAndEnglishFallback() {
+        XCTAssertEqual(AppLanguage.systemLanguage("en-GB"), .english)
+        XCTAssertEqual(AppLanguage.systemLanguage("zh-CN"), .chinese)
+        XCTAssertEqual(AppLanguage.systemLanguage("zh_Hant_HK"), .traditionalChinese)
+        XCTAssertEqual(AppLanguage.systemLanguage("zh-TW"), .traditionalChinese)
+        XCTAssertEqual(AppLanguage.systemLanguage("ko-KR"), .korean)
+        XCTAssertEqual(AppLanguage.systemLanguage("ja-JP"), .japanese)
+        XCTAssertEqual(AppLanguage.systemLanguage("fr-CA"), .english)
+        XCTAssertEqual(AppLanguage.systemLanguage(nil), .english)
+
+        for lang in [AppLanguage.traditionalChinese, .korean, .japanese] {
+            XCTAssertEqual(lang("缺失翻译 \(12)", "Missing translation \(12)"), "Missing translation 12")
+        }
+        XCTAssertEqual(AppLanguage.japanese("已知 \(19)", "Core \(19)"), "コア 19")
+        XCTAssertEqual(AppLanguage.korean("已知 \(19)", "Core \(19)"), "코어 19")
+        XCTAssertEqual(AppLanguage.korean("测试 \("x{1}") \("y")", "Missing \("x{1}") \("y")"), "Missing x{1} y")
+        XCTAssertEqual(AppLanguage.traditionalChinese("内存", "Memory"), "記憶體")
+    }
+
+    @MainActor func testAllLanguagePreferencesAndNotificationText() {
+        let suite = "com.parkmonitor.locale-test." + UUID().uuidString
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        let preferences = Preferences(defaults: defaults)
+        XCTAssertEqual(preferences.language, .system)
+        let expectations: [(AppLanguage, String, String)] = [
+            (.english, "English", "Allow notifications in the system prompt first."),
+            (.chinese, "简体中文", "请先在系统提示中授权通知。"),
+            (.traditionalChinese, "繁體中文", "請先在系統提示中授權通知。"),
+            (.korean, "한국어", "먼저 시스템 확인 창에서 알림을 허용하세요."),
+            (.japanese, "日本語", "先にシステムの確認画面で通知を許可してください。")
+        ]
+        let alerts = AlertDelivery()
+        for (language, label, message) in expectations {
+            preferences.language = language
+            let reopened = Preferences(defaults: defaults)
+            XCTAssertEqual(reopened.language, language)
+            XCTAssertEqual(reopened.language.label, label)
+            alerts.test(reopened.language)
+            XCTAssertEqual(alerts.error, message)
+        }
+        preferences.language = .system
+        XCTAssertEqual(Preferences(defaults: defaults).language, .system)
+    }
+
     func testPopoverSizeFitsSmallScreenAndOffsetDisplay() {
         let display = CGRect(x: -1600, y: -200, width: 1440, height: 884)
         let anchor = CGRect(x: -258, y: 684, width: 85, height: 22)

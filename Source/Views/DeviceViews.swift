@@ -102,16 +102,16 @@ struct DevicesPage: View {
             if let disks = data.storage, !disks.isEmpty {
                 ForEach(disks) { disk in
                     Text(disk.name).fontWeight(.semibold)
-                    MetricRow(lang("磁盘容量", "Disk capacity"), disk.capacity.map(MetricFormat.bytes))
+                    MetricRow(lang("磁盘容量", "Disk capacity"), disk.capacity.map { MetricFormat.bytes($0, language: lang) })
                     MetricRow(lang("接口", "Interconnect"), disk.bus)
                     let mapped = topology?.containers.filter { container in container.stores.contains { $0.physicalDisk == disk.id } }
                     MetricRow(lang("APFS 容器", "APFS containers"),
                               mapped.flatMap { $0.isEmpty ? nil : $0.map(\.id).joined(separator: ", ") } ?? lang("未知", "Unknown"))
                     if let smart = disk.smart {
-                        MetricRow(lang("累计主机读取", "Lifetime host reads"), smart.bytesRead.map(MetricFormat.bytes))
-                        MetricRow(lang("累计主机写入", "Lifetime host writes"), smart.bytesWritten.map(MetricFormat.bytes))
+                        MetricRow(lang("累计主机读取", "Lifetime host reads"), smart.bytesRead.map { MetricFormat.bytes($0, language: lang) })
+                        MetricRow(lang("累计主机写入", "Lifetime host writes"), smart.bytesWritten.map { MetricFormat.bytes($0, language: lang) })
                         MetricRow(lang("可用备用空间", "Available spare"), smart.availableSpare.map { "\($0)%" })
-                        MetricRow(lang("介质完整性错误", "Media integrity errors"), smart.mediaErrors?.formatted())
+                        MetricRow(lang("介质完整性错误", "Media integrity errors"), smart.mediaErrors?.formatted(.number.locale(lang.locale)))
                     }
                     MetricRow(lang("NVMe SMART 临界警告", "NVMe SMART critical warnings"),
                               disk.warningBits.map { HistoryMetric.smartWarnings.display(Double($0), lang) })
@@ -127,8 +127,8 @@ struct DevicesPage: View {
             if let volumes = data.mounted, !volumes.isEmpty {
                 ForEach(volumes) { volume in
                     MetricRow(volume.name, volume.capacity.map { cap in
-                        let free = volume.available.map(MetricFormat.bytes) ?? lang.unavailable
-                        return free + " / " + MetricFormat.bytes(cap)
+                        let free = volume.available.map { MetricFormat.bytes($0, language: lang) } ?? lang.unavailable
+                        return free + " / " + MetricFormat.bytes(cap, language: lang)
                     })
                 }
             } else {
@@ -143,10 +143,10 @@ struct DevicesPage: View {
 
     private func batteryPanel(_ battery: BatteryReading) -> some View {
         ArchivePanel(lang("电池", "Battery")) {
-            MetricRow(lang("电量", "Charge"), battery.level.map(MetricFormat.percent))
+            MetricRow(lang("电量", "Charge"), battery.level.map { MetricFormat.percent($0, language: lang) })
             MetricRow(lang("充电", "Charging"), battery.charging.map { $0 ? lang("是", "Yes") : lang("否", "No") })
             MetricRow(lang("供电来源", "Power source"), battery.onAC.map { $0 ? lang("接通电源", "AC power") : lang("电池", "Battery") })
-            MetricRow(lang("循环次数", "Cycle count"), battery.cycles.map { $0.formatted() })
+            MetricRow(lang("循环次数", "Cycle count"), battery.cycles.map { $0.formatted(.number.locale(lang.locale)) })
             MetricRow(lang("健康状态", "Health"), battery.health)
             MetricRow(lang("电池端功率", "Battery terminal power"), battery.watts.map { HistoryMetric.systemPower.display($0, lang) })
             Text(lang("电池端功率依据同次读取的电池电压和有符号电流计算。", "Battery terminal power uses the measured battery voltage and signed current."))
@@ -236,7 +236,7 @@ struct EnergyPage: View {
             MetricRow(lang("峰值功耗", "Peak watts"), window.peak.map { HistoryMetric.systemPower.display($0, lang) })
             MetricRow(lang("耗电量", "Energy"), energy(window.wattHours))
             MetricRow(lang("有效覆盖率", "Valid coverage"), coverage(window))
-            MetricRow(lang("有效采样点", "Valid observations"), window.samples.formatted())
+            MetricRow(lang("有效采样点", "Valid observations"), window.samples.formatted(.number.locale(lang.locale)))
             if validPrice { MetricRow(lang("估算电费", "Estimated cost"), cost(window)) }
         }
     }
@@ -258,7 +258,7 @@ struct EnergyPage: View {
             guard !Task.isCancelled else { return }
             result = next
             error = nil
-        } catch { self.error = error.localizedDescription }
+        } catch { self.error = lang.operationError(error.localizedDescription) }
     }
 }
 
@@ -307,6 +307,6 @@ struct RunEventsPage: View {
             guard !Task.isCancelled, kind == selection else { return }
             events = incoming
             error = nil
-        } catch { self.error = error.localizedDescription }
+        } catch { self.error = lang.operationError(error.localizedDescription) }
     }
 }

@@ -1,19 +1,118 @@
 import SwiftUI
 
+struct AppMessage: ExpressibleByStringInterpolation {
+    let key: String
+    let arguments: [String]
+
+    init(stringLiteral value: String) {
+        key = value
+        arguments = []
+    }
+
+    init(stringInterpolation: StringInterpolation) {
+        key = stringInterpolation.key
+        arguments = stringInterpolation.arguments
+    }
+
+    struct StringInterpolation: StringInterpolationProtocol {
+        var key = ""
+        var arguments: [String] = []
+
+        init(literalCapacity: Int, interpolationCount: Int) {
+            key.reserveCapacity(literalCapacity)
+            arguments.reserveCapacity(interpolationCount)
+        }
+
+        mutating func appendLiteral(_ literal: String) { key += literal }
+
+        mutating func appendInterpolation<T>(_ value: T) {
+            key += "{\(arguments.count)}"
+            arguments.append(String(describing: value))
+        }
+    }
+
+    func render(_ template: String) -> String {
+        guard !arguments.isEmpty else { return template }
+        var result = template
+        let matches = Self.expression.matches(in: template, range: NSRange(template.startIndex..., in: template))
+        for match in matches.reversed() {
+            guard let digits = Range(match.range(at: 1), in: template),
+                  let index = Int(template[digits]), arguments.indices.contains(index),
+                  let range = Range(match.range, in: result) else { continue }
+            result.replaceSubrange(range, with: arguments[index])
+        }
+        return result
+    }
+
+    private static let expression = try! NSRegularExpression(pattern: #"\{([0-9]+)\}"#)
+}
+
+private final class TranslationBundleMarker: NSObject {}
+
 enum AppLanguage: String, CaseIterable, Identifiable {
-    case chinese = "zh-Hans"
+    case system = "system"
     case english = "en"
+    case chinese = "zh-Hans"
+    case traditionalChinese = "zh-Hant"
+    case korean = "ko"
+    case japanese = "ja"
+
     var id: Self { self }
 
-    func callAsFunction(_ chinese: String, _ english: String) -> String {
-        self == .chinese ? chinese : english
+    static func systemLanguage(_ identifier: String?) -> Self {
+        let code = (identifier ?? "").lowercased().replacingOccurrences(of: "_", with: "-")
+        let parts = code.split(separator: "-")
+        switch parts.first {
+        case "zh":
+            if parts.contains("hant") { return .traditionalChinese }
+            if parts.contains("hans") { return .chinese }
+            return parts.contains(where: { ["tw", "hk", "mo"].contains($0) }) ? .traditionalChinese : .chinese
+        case "ja": return .japanese
+        case "ko": return .korean
+        default: return .english
+        }
     }
+
+    var resolved: Self { self == .system ? Self.systemLanguage(Locale.preferredLanguages.first) : self }
+    var locale: Locale { Locale(identifier: resolved.rawValue) }
+
+    var label: String {
+        switch self {
+        case .system: self("跟随系统语言", "System language")
+        case .english: "English"
+        case .chinese: "简体中文"
+        case .traditionalChinese: "繁體中文"
+        case .korean: "한국어"
+        case .japanese: "日本語"
+        }
+    }
+
+    func callAsFunction(_ chinese: AppMessage, _ english: AppMessage) -> String {
+        let current = resolved
+        if current == .chinese { return chinese.render(chinese.key) }
+        if current == .traditionalChinese, let template = Self.catalog[current.rawValue]?[chinese.key] {
+            return chinese.render(template)
+        }
+        let template = Self.catalog[current.rawValue]?[english.key] ?? english.key
+        return english.render(template)
+    }
+
+    private static let catalog: [String: [String: String]] = {
+        let bundle = Bundle(for: TranslationBundleMarker.self)
+        guard let url = bundle.url(forResource: "Translations", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return [:] }
+        return (try? JSONDecoder().decode([String: [String: String]].self, from: data)) ?? [:]
+    }()
 
     var unavailable: String { self("不可用", "Unavailable") }
 
     func date(_ value: Date, date: Date.FormatStyle.DateStyle = .abbreviated,
               time: Date.FormatStyle.TimeStyle = .shortened) -> String {
-        value.formatted(Date.FormatStyle(date: date, time: time).locale(Locale(identifier: rawValue)))
+        value.formatted(Date.FormatStyle(date: date, time: time).locale(locale))
+    }
+
+    func operationError(_ detail: String) -> String {
+        self("无法完成此操作。", "Could not complete this operation.") + "\n" + detail
     }
 
     func thermal(_ state: ProcessInfo.ThermalState) -> String {
@@ -43,7 +142,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     }
 }
 
-private struct AppLanguageKey: EnvironmentKey { static let defaultValue = AppLanguage.chinese }
+private struct AppLanguageKey: EnvironmentKey { static let defaultValue = AppLanguage.system }
 
 extension EnvironmentValues {
     var appLanguage: AppLanguage {
@@ -177,9 +276,9 @@ extension HistoryMetric {
     func display(_ value: Double?, _ lang: AppLanguage) -> String {
         guard let value, value.isFinite else { return lang.unavailable }
         switch self {
-        case .download, .upload, .diskRead, .diskWrite: return MetricFormat.speed(value)
+        case .download, .upload, .diskRead, .diskWrite: return MetricFormat.speed(value, language: lang)
         case .cpuTemp, .gpuTemp, .ssdTemp:
-            return "\(value.formatted(.number.precision(.fractionLength(1)).locale(Locale(identifier: lang.rawValue)))) °C"
+            return "\(value.formatted(.number.precision(.fractionLength(1)).locale(lang.locale))) °C"
         case .thermal: return ProcessInfo.ThermalState(rawValue: Int(value)).map(lang.thermal) ?? lang.unavailable
         case .memoryPressure: return MemoryPressure(rawValue: Int(value)).map(lang.pressure) ?? lang.unavailable
         case .smartWarnings:
@@ -187,7 +286,7 @@ extension HistoryMetric {
                 lang("警告 ", "Warning ") + String(format: "0x%02X", Int(value))
         default:
             let precision = self == .fan || self == .eClock || self == .pClock || self == .gClock ? 0 : 2
-            return "\(value.formatted(.number.precision(.fractionLength(0...precision)))) \(unit)"
+            return "\(value.formatted(.number.precision(.fractionLength(0...precision)).locale(lang.locale))) \(unit)"
         }
     }
 }

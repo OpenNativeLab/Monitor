@@ -220,8 +220,8 @@ struct ApplicationResourcesPage: View {
                 Text(path).font(.caption2.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
             }
             MetricRow("PID", String(process.id))
-            MetricRow("CPU", process.cpu.map(MetricFormat.percent))
-            MetricRow(lang("内核物理足迹", "Kernel physical footprint"), MetricFormat.bytes(process.memory))
+            MetricRow("CPU", process.cpu.map { MetricFormat.percent($0, language: lang) })
+            MetricRow(lang("内核物理足迹", "Kernel physical footprint"), MetricFormat.bytes(process.memory, language: lang))
             MetricRow(lang("运行时长", "Runtime"), process.runningSeconds.map(formatDuration))
             MetricRow(lang("累计 CPU 时间", "CPU time"), process.lifetimeSeconds.map(formatDuration))
             Text(lang("最近 15 分钟 · 当前会话", "Last 15 minutes · this session"))
@@ -234,7 +234,7 @@ struct ApplicationResourcesPage: View {
                            format: { $0.formatted(.number.precision(.fractionLength(0...2))) + " %" })
                 MetricPlot(series: [PlotSeries(id: lang("进程足迹", "Process footprint"), color: tint.mint, points: memory,
                                                 maximumGap: 27)], end: end, duration: ProcessHistory.duration, height: 85,
-                           precision: { "\(Int64($0)) B" }, format: { MetricFormat.bytes(UInt64($0)) })
+                           precision: { "\(Int64($0)) B" }, format: { MetricFormat.bytes(UInt64($0), language: lang) })
             } else {
                 Text(lang("此进程暂无可验证的历史样本。", "No verified history samples for this process."))
                     .font(.caption).foregroundStyle(.secondary)
@@ -308,8 +308,8 @@ struct ApplicationResourcesPage: View {
 
     private func resourceValue(cpu: Double?, memory: Double?, time: Double?) -> String {
         switch request.resource {
-        case .cpu: cpu.map(MetricFormat.percent) ?? lang.unavailable
-        case .memory: memory.map { MetricFormat.bytes(UInt64($0)) } ?? lang.unavailable
+        case .cpu: cpu.map { MetricFormat.percent($0, language: lang) } ?? lang.unavailable
+        case .memory: memory.map { MetricFormat.bytes(UInt64($0), language: lang) } ?? lang.unavailable
         case .cpuTime: time.map(formatDuration) ?? lang.unavailable
         }
     }
@@ -421,7 +421,7 @@ struct ApplicationResourcesPage: View {
             loading = false
         } catch {
             guard snapshot == request, !Task.isCancelled else { return }
-            self.error = error.localizedDescription
+            self.error = lang.operationError(error.localizedDescription)
             loading = false
         }
     }

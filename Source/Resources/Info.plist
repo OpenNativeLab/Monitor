@@ -4,5 +4,13 @@
 <dict>
     <key>CFBundleDisplayName</key>
     <string>OpenNative Monitor</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>en</string>
+        <string>zh-Hans</string>
+        <string>zh-Hant</string>
+        <string>ko</string>
+        <string>ja</string>
+    </array>
 </dict>
 </plist>

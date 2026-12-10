@@ -81,8 +81,8 @@ struct HistoryPage: View {
             .padding(15)
             .background(palette.card, in: RoundedRectangle(cornerRadius: 12))
             .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(palette.border) }
-            MetricRow(lang("实际数据库占用", "Allocated database space"), MetricFormat.bytes(model.result.bytes))
-            MetricRow(lang("此范围有效样本", "Samples in range"), model.result.count.formatted())
+            MetricRow(lang("实际数据库占用", "Allocated database space"), MetricFormat.bytes(model.result.bytes, language: lang))
+            MetricRow(lang("此范围有效样本", "Samples in range"), model.result.count.formatted(.number.locale(lang.locale)))
             if let updated = model.updated {
                 MetricRow(lang("上次读取", "Last refresh"), lang.date(updated, date: .omitted, time: .standard))
             }

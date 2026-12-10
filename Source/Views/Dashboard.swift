@@ -67,7 +67,7 @@ struct DashboardView: View {
         }
         .background(palette.canvas)
         .environment(\.appLanguage, lang)
-        .environment(\.locale, Locale(identifier: lang.rawValue))
+        .environment(\.locale, lang.locale)
     }
 
     private var sidebar: some View {
@@ -168,8 +168,8 @@ struct DashboardView: View {
             Spacer(minLength: 3)
             if preferences.section.liveChart || preferences.section == .overview {
                 Picker(lang("实时曲线范围", "Live chart range"), selection: $preferences.liveRange) {
-                    Text("30 s").tag(30)
-                    Text("60 s").tag(60)
+                    Text(lang("\(30) 秒", "\(30) s")).tag(30)
+                    Text(lang("\(60) 秒", "\(60) s")).tag(60)
                     Text(lang("5 分钟", "5 min")).tag(300)
                 }
                 .labelsHidden()
@@ -244,7 +244,7 @@ struct DashboardContent: View {
     }
 
     private var cpuCard: some View {
-        card(.cpu, "CPU", icon: "cpu", tint: palette.blue, value: state.cpu.map(MetricFormat.percent)) {
+        card(.cpu, "CPU", icon: "cpu", tint: palette.blue, value: state.cpu.map { MetricFormat.percent($0, language: lang) }) {
             chart([percentSeries("CPU", palette.blue, \.cpu)], ceiling: 100, precision: precisePercent)
             if let cores = state.cores {
                 ForEach(CoreKind.allCases, id: \.self) { kind in
@@ -259,7 +259,7 @@ struct DashboardContent: View {
                                 Button { selectedCore = index } label: {
                                     VStack(alignment: .leading, spacing: 4) {
                                         Text(lang("核心 \(index)", "Core \(index)")).font(.caption2).foregroundStyle(.secondary)
-                                        Text(usage.map(MetricFormat.percent) ?? "—")
+                                        Text(usage.map { MetricFormat.percent($0, language: lang) } ?? "—")
                                             .font(.caption.weight(.semibold).monospacedDigit())
                                         if let usage {
                                             GaugeBar(fraction: usage, tint: tint, track: palette.border, height: 3)
@@ -303,7 +303,7 @@ struct DashboardContent: View {
     }
 
     private var gpuCard: some View {
-        card(.gpu, "GPU", icon: "square.stack.3d.up", tint: palette.violet, value: state.gpu.map(MetricFormat.percent)) {
+        card(.gpu, "GPU", icon: "square.stack.3d.up", tint: palette.violet, value: state.gpu.map { MetricFormat.percent($0, language: lang) }) {
             chart([percentSeries("GPU", palette.violet, \.gpu, fresh: \.freshGPU, gap: 12)], ceiling: 100, precision: precisePercent)
             reading(.gpuTemp)
             reading(.gClock)
@@ -314,18 +314,18 @@ struct DashboardContent: View {
     }
 
     private var memoryCard: some View {
-        card(.memory, lang("内存", "Memory"), icon: "memorychip", tint: palette.mint, value: state.memory.map { MetricFormat.percent($0.fraction) }) {
+        card(.memory, lang("内存", "Memory"), icon: "memorychip", tint: palette.mint, value: state.memory.map { MetricFormat.percent($0.fraction, language: lang) }) {
             chart([percentSeries(lang("内存", "Memory"), palette.mint, \.memory)], ceiling: 100, precision: precisePercent)
             if let memory = state.memory {
                 memoryComposition(memory)
             }
-            MetricRow(lang("已用 / 物理内存", "Used / physical"), state.memory.map { "\(MetricFormat.memory($0.used)) / \(MetricFormat.memory($0.total))" })
-            MetricRow(lang("应用内存", "App memory"), state.memory.map { MetricFormat.memory($0.application) })
-            MetricRow(lang("联动内存", "Wired memory"), state.memory.map { MetricFormat.memory($0.wired) })
-            MetricRow(lang("压缩内存", "Compressed memory"), state.memory.map { MetricFormat.memory($0.compressed) })
-            MetricRow(lang("其他系统占用", "Other system use"), state.memory.map { MetricFormat.memory($0.otherUsed) })
-            MetricRow(lang("缓存文件", "Cached files"), state.memory.map { MetricFormat.memory($0.cached) })
-            MetricRow(lang("交换内存", "Swap"), state.memory?.swap.map(MetricFormat.memory))
+            MetricRow(lang("已用 / 物理内存", "Used / physical"), state.memory.map { "\(MetricFormat.memory($0.used, language: lang)) / \(MetricFormat.memory($0.total, language: lang))" })
+            MetricRow(lang("应用内存", "App memory"), state.memory.map { MetricFormat.memory($0.application, language: lang) })
+            MetricRow(lang("联动内存", "Wired memory"), state.memory.map { MetricFormat.memory($0.wired, language: lang) })
+            MetricRow(lang("压缩内存", "Compressed memory"), state.memory.map { MetricFormat.memory($0.compressed, language: lang) })
+            MetricRow(lang("其他系统占用", "Other system use"), state.memory.map { MetricFormat.memory($0.otherUsed, language: lang) })
+            MetricRow(lang("缓存文件", "Cached files"), state.memory.map { MetricFormat.memory($0.cached, language: lang) })
+            MetricRow(lang("交换内存", "Swap"), state.memory?.swap.map { MetricFormat.memory($0, language: lang) })
             MetricRow(lang("内存压力", "Memory pressure"), state.memory?.pressure.map(lang.pressure))
             note(lang("已用为扣除空闲页和可回收缓存后的估算。压力由 macOS 内核报告。", "Used memory excludes free pages and reclaimable cache. Pressure is reported by macOS."))
         }
@@ -360,22 +360,22 @@ struct DashboardContent: View {
     }
 
     private var diskCard: some View {
-        card(.storage, lang("磁盘", "Storage"), icon: "internaldrive", tint: palette.amber, value: state.disk.map { MetricFormat.percent($0.fraction) }) {
+        card(.storage, lang("磁盘", "Storage"), icon: "internaldrive", tint: palette.amber, value: state.disk.map { MetricFormat.percent($0.fraction, language: lang) }) {
             if let disk = state.disk {
                 GaugeBar(fraction: disk.fraction, tint: palette.amber, track: palette.border, height: 7)
                     .accessibilityHidden(true)
             }
-            MetricRow(lang("启动盘容量", "Startup disk capacity"), state.disk.map { MetricFormat.bytes($0.total) })
-            MetricRow(lang("已用", "Used"), state.disk.map { MetricFormat.bytes($0.used) })
-            MetricRow(lang("可用", "Available"), state.disk.map { MetricFormat.bytes($0.available) })
+            MetricRow(lang("启动盘容量", "Startup disk capacity"), state.disk.map { MetricFormat.bytes($0.total, language: lang) })
+            MetricRow(lang("已用", "Used"), state.disk.map { MetricFormat.bytes($0.used, language: lang) })
+            MetricRow(lang("可用", "Available"), state.disk.map { MetricFormat.bytes($0.available, language: lang) })
             note(lang("启动盘已用按总容量减可用空间计算。APFS 容器内的卷共享容量。", "Used is capacity less available space. APFS volumes share container capacity."))
             Divider()
-            MetricRow(lang("读取", "Read"), state.diskIO.map { MetricFormat.speed($0.incoming) })
-            MetricRow(lang("写入", "Write"), state.diskIO.map { MetricFormat.speed($0.outgoing) })
+            MetricRow(lang("读取", "Read"), state.diskIO.map { MetricFormat.speed($0.incoming, language: lang) })
+            MetricRow(lang("写入", "Write"), state.diskIO.map { MetricFormat.speed($0.outgoing, language: lang) })
             chart([
                 liveSeries(lang("读取", "Read"), palette.blue, fresh: \.freshDisk, gap: 12) { $0.diskIO?.incoming },
                 liveSeries(lang("写入", "Write"), palette.amber, fresh: \.freshDisk, gap: 12) { $0.diskIO?.outgoing }
-            ], format: MetricFormat.speed, precision: preciseRate)
+            ], format: { MetricFormat.speed($0, language: lang) }, precision: preciseRate)
             note(lang("读写为本机可读取计数的块设备合计。", "I/O totals cover block devices with readable counters."))
             reading(.ssdTemp)
             reading(.smartWarnings)
@@ -387,8 +387,8 @@ struct DashboardContent: View {
                 if volumes.isEmpty { note(lang("未检测到已挂载的本地外接卷", "No mounted local external volumes")) }
                 ForEach(volumes) { volume in
                     MetricRow(volume.name, volume.space.map {
-                        lang("\(MetricFormat.bytes($0.available)) 可用 / \(MetricFormat.bytes($0.total))",
-                             "\(MetricFormat.bytes($0.available)) free / \(MetricFormat.bytes($0.total))")
+                        lang("\(MetricFormat.bytes($0.available, language: lang)) 可用 / \(MetricFormat.bytes($0.total, language: lang))",
+                             "\(MetricFormat.bytes($0.available, language: lang)) free / \(MetricFormat.bytes($0.total, language: lang))")
                     })
                 }
             } else {
@@ -401,19 +401,19 @@ struct DashboardContent: View {
         card(.network, lang("网络", "Network"), icon: "network", tint: palette.blue) {
             HStack {
                 legend(lang("下载", "Download"), color: palette.blue)
-                Text(state.network.map { MetricFormat.speed($0.incoming) } ?? lang.unavailable)
+                Text(state.network.map { MetricFormat.speed($0.incoming, language: lang) } ?? lang.unavailable)
                     .font(.system(size: 13, weight: .semibold).monospacedDigit())
                 Spacer()
                 legend(lang("上传", "Upload"), color: palette.mint)
-                Text(state.network.map { MetricFormat.speed($0.outgoing) } ?? lang.unavailable)
+                Text(state.network.map { MetricFormat.speed($0.outgoing, language: lang) } ?? lang.unavailable)
                     .font(.system(size: 13, weight: .semibold).monospacedDigit())
             }
             chart([
                 liveSeries(lang("下载", "Download"), palette.blue) { $0.network?.incoming },
                 liveSeries(lang("上传", "Upload"), palette.mint) { $0.network?.outgoing }
-            ], format: MetricFormat.speed, precision: preciseRate)
-            MetricRow(lang("本次累计下载", "Session download"), state.sessionNetwork.map { MetricFormat.bytes($0.received) })
-            MetricRow(lang("本次累计上传", "Session upload"), state.sessionNetwork.map { MetricFormat.bytes($0.sent) })
+            ], format: { MetricFormat.speed($0, language: lang) }, precision: preciseRate)
+            MetricRow(lang("本次累计下载", "Session download"), state.sessionNetwork.map { MetricFormat.bytes($0.received, language: lang) })
+            MetricRow(lang("本次累计上传", "Session upload"), state.sessionNetwork.map { MetricFormat.bytes($0.sent, language: lang) })
             MetricRow(lang("当前连接方式", "Connection type"), state.connection?.title(lang))
             MetricRow(lang("默认接口（IPv4 优先）", "Default interface (IPv4 first)"), state.connection?.interface)
             MetricRow(lang("局域网 IP", "Local IP addresses"),
@@ -608,6 +608,6 @@ private struct CoreHistoryPlot: View, Equatable {
                                                color: color, points: points, maximumGap: Double(cadence) * 2 + 0.25)],
                           end: history.last?.date ?? .now, duration: Double(range), ceiling: 100, height: 86,
                           precision: { $0.formatted(.number.precision(.fractionLength(2))) + " %" },
-                          format: { MetricFormat.percent($0 / 100) })
+                          format: { MetricFormat.percent($0 / 100, language: lang) })
     }
 }

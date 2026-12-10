@@ -2,18 +2,12 @@ import Combine
 import SwiftUI
 
 enum MetricFormat {
-    static let unavailable = "不可用"
-
-    static func percent(_ value: Double) -> String {
-        value.formatted(.percent.precision(.fractionLength(0)))
+    static func percent(_ value: Double, language: AppLanguage = .system) -> String {
+        value.formatted(.percent.precision(.fractionLength(0)).locale(language.locale))
     }
 
-    static func bytes(_ bytes: UInt64) -> String {
-        decimalBytes(bytes, locale: .current)
-    }
-
-    static func bytes(_ bytes: UInt64, language: AppLanguage) -> String {
-        decimalBytes(bytes, locale: Locale(identifier: language.rawValue))
+    static func bytes(_ bytes: UInt64, language: AppLanguage = .system) -> String {
+        decimalBytes(bytes, locale: language.locale)
     }
 
     private static func decimalBytes(_ bytes: UInt64, locale: Locale) -> String {
@@ -28,12 +22,12 @@ enum MetricFormat {
         return amount.formatted(.number.precision(.fractionLength(0...precision)).locale(locale)) + " " + units[unit]
     }
 
-    static func memory(_ bytes: UInt64) -> String {
+    static func memory(_ bytes: UInt64, language: AppLanguage = .system) -> String {
         let value = Double(bytes) / 1_073_741_824
-        return "\(value.formatted(.number.precision(.fractionLength(0...2)))) GiB"
+        return "\(value.formatted(.number.precision(.fractionLength(0...2)).locale(language.locale))) GiB"
     }
 
-    static func speed(_ bytes: Double) -> String {
+    static func speed(_ bytes: Double, language: AppLanguage = .system) -> String {
         let (value, unit): (Double, String)
         switch bytes {
         case 1_000_000_000...: (value, unit) = (bytes / 1_000_000_000, "GB/s")
@@ -103,7 +97,7 @@ struct MonitorPanel: View {
     let openMini: () -> Void
     let openSettings: () -> Void
     @Environment(\.colorScheme) private var scheme
-    @Environment(\.appLanguage) private var lang
+    private var lang: AppLanguage { preferences.language }
 
     private var palette: MonitorPalette { MonitorPalette(dark: scheme == .dark) }
 
@@ -128,6 +122,8 @@ struct MonitorPanel: View {
         }
         .frame(width: size.width, height: size.height)
         .background(palette.canvas)
+        .environment(\.appLanguage, lang)
+        .environment(\.locale, lang.locale)
     }
 
     private var header: some View {
@@ -137,7 +133,7 @@ struct MonitorPanel: View {
                 .background(palette.mint.opacity(0.14), in: RoundedRectangle(cornerRadius: 9))
             VStack(alignment: .leading, spacing: 3) {
                 Text("OpenNative Monitor").font(.system(size: 18, weight: .semibold))
-                Text([device.model, device.chip, MetricFormat.memory(device.memory)].compactMap { $0 }.joined(separator: " · "))
+                Text([device.model, device.chip, MetricFormat.memory(device.memory, language: lang)].compactMap { $0 }.joined(separator: " · "))
                     .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                     .lineLimit(size.width < 450 ? 2 : 1)
             }
@@ -247,7 +243,7 @@ private struct MenuMetrics: View {
         let s = monitor.state
         let palette = MonitorPalette(dark: scheme == .dark)
         let halted = s.isPaused
-        let fraction: (Double?) -> String? = { halted ? nil : $0.map(MetricFormat.percent) }
+        let fraction: (Double?) -> String? = { halted ? nil : $0.map { MetricFormat.percent($0, language: lang) } }
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: columns), spacing: 8) {
             MenuTile(title: "CPU", icon: "cpu", value: fraction(s.cpu), progress: halted ? nil : s.cpu, tint: palette.blue)
             MenuTile(title: "GPU", icon: "square.stack.3d.up", value: fraction(s.gpu), progress: halted ? nil : s.gpu, tint: palette.violet)
@@ -344,8 +340,8 @@ private struct MenuStatusCards: View {
                        h.fanCount != nil, h.chipWatts != nil, h.systemWatts != nil].filter { $0 }.count
         return ArchivePanel(lang("诊断摘要", "Diagnostics")) {
             MetricRow(lang("内存压力", "Memory pressure"), s.isPaused ? nil : s.memory?.pressure.map(lang.pressure))
-            MetricRow("Swap", s.isPaused ? nil : s.memory?.swap.map(MetricFormat.memory))
-            MetricRow(lang("磁盘占用率", "Disk usage"), s.isPaused ? nil : s.disk.map { MetricFormat.percent($0.fraction) })
+            MetricRow(HistoryMetric.swap.title(lang), s.isPaused ? nil : s.memory?.swap.map { MetricFormat.memory($0, language: lang) })
+            MetricRow(lang("磁盘占用率", "Disk usage"), s.isPaused ? nil : s.disk.map { MetricFormat.percent($0.fraction, language: lang) })
             MenuDiagnosticCount(archive: archive, paused: s.isPaused)
             MetricRow(lang("可读传感器", "Readable sensors"), s.isPaused ? nil : "\(present) / 6")
             MetricRow(present == 0 ? lang("上次读取尝试", "Last read attempt") : lang("传感器采样时间", "Sensor sample time"),
@@ -364,7 +360,7 @@ private struct MenuDiagnosticCount: View {
     var body: some View {
         let known = archive.readings.filter { $0.enabled && $0.level != .unknown }
         let active = known.filter { $0.level == .attention || $0.level == .severe }.count
-        MetricRow(lang("当前异常", "Active anomalies"), paused || known.isEmpty ? nil : active.formatted())
+        MetricRow(lang("当前异常", "Active anomalies"), paused || known.isEmpty ? nil : active.formatted(.number.locale(lang.locale)))
     }
 }
 
@@ -388,7 +384,7 @@ private struct MenuNetwork: View {
     private func speed(_ label: String, icon: String, rate: Double?, tint: Color) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Label(label, systemImage: icon).font(.caption).foregroundStyle(tint)
-            Text(rate.map(MetricFormat.speed) ?? lang.unavailable)
+            Text(rate.map { MetricFormat.speed($0, language: lang) } ?? lang.unavailable)
                 .font(.system(size: 18, weight: .semibold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.7)
         }.frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -431,7 +427,7 @@ private struct MenuRankings: View {
                         HStack {
                             Text(entry.name).lineLimit(1).help(entry.name)
                             Spacer(minLength: 5)
-                            Text(ranking == .cpu ? MetricFormat.percent(entry.value) : MetricFormat.bytes(UInt64(entry.value), language: lang))
+                            Text(ranking == .cpu ? MetricFormat.percent(entry.value, language: lang) : MetricFormat.bytes(UInt64(entry.value), language: lang))
                                 .monospacedDigit().foregroundStyle(.secondary)
                         }.font(.caption)
                         MenuMeter(value: entry.value / maximum, tint: ranking == .cpu ? palette.blue : palette.mint)
@@ -527,8 +523,8 @@ struct MenuTrend: View {
                 PlotSeries(id: lang("内存", "Memory"), color: palette.mint, points: current.memory,
                            maximumGap: gap, hoverTolerance: range == .hour ? 15 : 6)
             ], end: current.end, duration: Double(range.rawValue), ceiling: 100, height: 139, summary: false,
-                fixedCeiling: true, floatingHover: true, precision: { $0.formatted(.number.precision(.fractionLength(2))) + "%" },
-                format: { MetricFormat.percent($0 / 100) })
+                fixedCeiling: true, floatingHover: true, precision: { $0.formatted(.number.precision(.fractionLength(2)).locale(lang.locale)) + "%" },
+                format: { MetricFormat.percent($0 / 100, language: lang) })
             if range == .hour && historyStatus == .loading {
                 Text(lang("正在读取最近一小时历史…", "Loading the last hour…")).font(.caption).foregroundStyle(.secondary)
             }

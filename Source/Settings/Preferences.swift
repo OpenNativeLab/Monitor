@@ -67,11 +67,11 @@ enum StatusMetric: String, CaseIterable, Identifiable {
         let reading: String
         switch self {
         case .cpu, .memory, .gpu:
-            reading = metric?.value(from: state).map { MetricFormat.percent($0 / 100) } ?? "—"
+            reading = metric?.value(from: state).map { MetricFormat.percent($0 / 100, language: language) } ?? "—"
         case .disk:
-            reading = state.disk.map { MetricFormat.percent($0.fraction) } ?? "—"
+            reading = state.disk.map { MetricFormat.percent($0.fraction, language: language) } ?? "—"
         case .network:
-            return state.network.map { "↓\(MetricFormat.speed($0.incoming)) ↑\(MetricFormat.speed($0.outgoing))" } ?? "↓— ↑—"
+            return state.network.map { "↓\(MetricFormat.speed($0.incoming, language: language)) ↑\(MetricFormat.speed($0.outgoing, language: language))" } ?? "↓— ↑—"
         default:
             let value = metric?.value(from: state)
             reading = value.map { metric?.display($0, language) ?? "—" } ?? "—"
@@ -82,7 +82,7 @@ enum StatusMetric: String, CaseIterable, Identifiable {
         func rate(_ value: Double) -> String {
             let units: [(Double, String)] = [(1e9, "G"), (1e6, "M"), (1e3, "K"), (1, "B")]
             let (unit, symbol) = units.first { value >= $0.0 } ?? units[3]
-            return (value / unit).formatted(.number.precision(.fractionLength(0...1))) + symbol
+            return (value / unit).formatted(.number.precision(.fractionLength(0...1)).locale(language.locale)) + symbol
         }
         switch self {
         case .network: return state.network.map { "↓\(rate($0.incoming)) ↑\(rate($0.outgoing))" } ?? "↓— ↑—"
@@ -283,7 +283,7 @@ final class Preferences: ObservableObject {
         menuRanking = defaults.string(forKey: "menuRanking").flatMap(MenuRankingResource.init(rawValue:)) ?? .cpu
         statusMode = defaults.string(forKey: "statusMode").flatMap(StatusMode.init(rawValue:))
             ?? (stored == nil ? .standard : .custom)
-        language = defaults.string(forKey: "language").flatMap(AppLanguage.init(rawValue:)) ?? .chinese
+        language = defaults.string(forKey: "language").flatMap(AppLanguage.init(rawValue:)) ?? .system
         let savedRetention = defaults.integer(forKey: "historyRetention")
         retention = [1, 7, 30].contains(savedRetention) ? savedRetention : 7
         alerts = defaults.data(forKey: "alertConfiguration")

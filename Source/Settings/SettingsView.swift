@@ -102,8 +102,9 @@ struct SettingsPage: View {
     @ViewBuilder private var general: some View {
         setting(lang("语言", "Language")) {
             Picker("", selection: $preferences.language) {
-                Text("简体中文").tag(AppLanguage.chinese)
-                Text("English").tag(AppLanguage.english)
+                ForEach(AppLanguage.allCases) { language in
+                    Text(language == .system ? lang("跟随系统语言", "System language") : language.label).tag(language)
+                }
             }.labelsHidden()
         }
         settingToggle(lang("登录时启动", "Launch at login"), isOn: Binding(
@@ -113,7 +114,7 @@ struct SettingsPage: View {
         if preferences.loginStatus == .requiresApproval {
             Button(lang("在系统设置中批准登录项", "Approve in System Settings")) { SMAppService.openSystemSettingsLoginItems() }
         }
-        if let error = preferences.loginError { Text(error).font(.caption).foregroundStyle(.red) }
+        if let error = preferences.loginError { Text(lang.operationError(error)).font(.caption).foregroundStyle(.red) }
         settingToggle(lang("记录常规应用启动和退出", "Log regular app launches and exits"), isOn: $preferences.logApplications)
         note(lang("运行记录只保留可识别的常规应用名称和本地事件时间。", "Activity keeps identifiable regular app names and local event timestamps."))
     }
@@ -218,7 +219,7 @@ struct SettingsPage: View {
         setting(lang("不透明度", "Opacity")) {
             HStack(spacing: 7) {
                 Slider(value: $preferences.mini.opacity, in: 0.4...1).frame(width: 125)
-                Text(MetricFormat.percent(preferences.mini.alpha)).font(.caption.monospacedDigit())
+                Text(MetricFormat.percent(preferences.mini.alpha, language: lang)).font(.caption.monospacedDigit())
                     .frame(width: 42, alignment: .trailing)
             }
         }
@@ -251,7 +252,7 @@ struct SettingsPage: View {
             }.labelsHidden()
         }
         note(lang("清理时使用所选天数。7 天图表会标明保留期以外的缺失观测。", "Cleanup uses the selected period. Seven-day charts show gaps outside retention."))
-        MetricRow(lang("数据库占用", "Database footprint"), footprint.map(MetricFormat.bytes))
+        MetricRow(lang("数据库占用", "Database footprint"), footprint.map { MetricFormat.bytes($0, language: lang) })
         Divider()
         setting(lang("电价 / kWh（0 表示关闭）", "Price / kWh (0 disables)")) {
             TextField("", value: $preferences.energyPrice, format: .number.precision(.fractionLength(0...5)))
@@ -275,7 +276,7 @@ struct SettingsPage: View {
         note(authorizationTitle)
         HStack {
             if delivery.authorization == .notDetermined {
-                Button(lang("请求通知权限", "Request permission"), action: delivery.request)
+                Button(lang("请求通知权限", "Request permission"), action: { delivery.request(lang) })
             }
             Button(lang("测试通知", "Test notification")) { delivery.test(lang) }
         }
@@ -314,7 +315,7 @@ struct SettingsPage: View {
         MetricRow(lang("版本", "Version"), Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
         MetricRow(lang("构建号", "Build"), Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String)
         Text(Bundle.main.bundleURL.path).font(.caption.monospaced()).textSelection(.enabled)
-        MetricRow(lang("数据库占用", "Database footprint"), footprint.map(MetricFormat.bytes))
+        MetricRow(lang("数据库占用", "Database footprint"), footprint.map { MetricFormat.bytes($0, language: lang) })
         Text(store.url.path).font(.caption.monospaced()).textSelection(.enabled)
     }
 

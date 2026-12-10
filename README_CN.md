@@ -2,13 +2,15 @@
 
 <img src="docs/images/icon.png" width="72" alt="OpenNative Monitor">
 
-[English](README.md) · [安装](INSTALL_CN.md) · [隐私](PRIVACY.md) · [发布说明](docs/RELEASE_NOTES_CN.md)
+[English](README.md) · [安装](docs/INSTALL_CN.md) · [使用指南](docs/USER_GUIDE_CN.md) · [常见问题](docs/FAQ_CN.md) · [隐私](PRIVACY.md) · [发布说明](docs/RELEASE_NOTES_CN.md)
 
 OpenNative Monitor 是 OpenNativeLab 准备开源发布的 macOS 系统监控应用。软件免费，在本机运行，无广告或订阅。通过菜单栏查看实时读数，通过完整看板查看历史和诊断，也可以单独打开迷你监控。三个界面共用同一采集服务。
 
 ![OpenNative Monitor 菜单栏看板，演示数据](docs/images/menu-dashboard.png)
 
 截图由应用视图离屏渲染，使用合成演示数据。实际运行时读取本机指标。
+
+[English](docs/images/menu-dashboard.png) · [简体中文](docs/images/menu-dashboard-zh-Hans.png) · [繁體中文](docs/images/menu-dashboard-zh-Hant.png) · [한국어](docs/images/menu-dashboard-ko.png) · [日本語](docs/images/menu-dashboard-ja.png)
 
 ## 功能
 
@@ -17,7 +19,7 @@ OpenNative Monitor 是 OpenNativeLab 准备开源发布的 macOS 系统监控应
 - 应用分组与资源排行、本地诊断规则、异常事件和运行报告。
 - 历史曲线、CSV 导出、SQLite 备份与保留周期，以及含覆盖率的能耗估算。
 - 仅扫描用户主动选择的目录，基于文件系统元数据报告逻辑大小与分配空间。
-- 完整看板、可配置的菜单栏看板和迷你监控，支持简体中文与英文。
+- 完整看板、可配置的菜单栏看板和迷你监控，支持 English、简体中文、繁體中文、한국어和日本語。
 
 [完整看板预览](docs/images/overview.png) · [源码结构与指标定义](docs/ARCHITECTURE.md)
 
@@ -34,7 +36,7 @@ CPU 温度是有效探头的平均值，对应的逻辑核心未知。CPU 频率
 
 ## 安装、性能与隐私
 
-[安装指南](INSTALL_CN.md)提供 DMG、Xcode 及终端三种方式。下载的本地 Ad Hoc 签名应用可能被 Gatekeeper 阻止，可通过审阅源码后在本机编译。
+[下载及源码安装教程](docs/INSTALL_CN.md)提供 DMG、Xcode 和终端方式。下载的本地 Ad Hoc 签名应用可能被 Gatekeeper 阻止，可通过审阅源码后在本机编译。
 
 性能对比使用一致负载和采样间隔，依次观察窗口关闭、面板打开及再次关闭，记录时间、单逻辑核心百分比、内存足迹和采样数。离屏绘制与真实交互开销有差异。本轮仅执行改名和打包相关回归，并复用冻结基线的性能证据。
 
@@ -42,4 +44,4 @@ CPU 温度是有效探头的平均值，对应的逻辑核心未知。CPU 频率
 
 ## 发布状态
 
-OpenNative Monitor v1.7.0（Build 8）计划发布至 [OpenNativeLab/Monitor](https://github.com/OpenNativeLab/Monitor)。[MIT 候选条款](LICENSE)待项目所有者确认版权授权和公开范围。[第三方声明](THIRD_PARTY_NOTICES.md)随应用保留。
+OpenNative Monitor v1.7.0（Build 8）计划发布至 `OpenNativeLab/Monitor`。[MIT 候选条款](LICENSE)待项目所有者确认版权授权和公开范围。[第三方声明](THIRD_PARTY_NOTICES.md)随应用保留。

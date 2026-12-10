@@ -127,7 +127,7 @@ final class MonitorTests: XCTestCase {
         let device = DeviceInfo()
         print("Device: \(device.model ?? "?"), \(device.chip ?? "?"), core classes: \(device.cores.sorted { $0.key < $1.key })")
         print("Live CPU=\(cpu), cores=\(details.cores?.count ?? 0), GPU=\(String(describing: second.gpu)), disk throughput=\(String(describing: second.diskRate)), external volumes=\(String(describing: details.volumes?.count)), readable app groups=\(second.applications?.applications.count ?? 0)")
-        print("Live memory bytes: physical=\(memory.total) used=\(memory.used) app=\(memory.application) wired=\(memory.wired) compressed=\(memory.compressed) cache=\(memory.cached) swap=\(String(describing: memory.swap)) pressure=\(memory.pressure?.title ?? "?")")
+        print("Live memory bytes: physical=\(memory.total) used=\(memory.used) app=\(memory.application) wired=\(memory.wired) compressed=\(memory.compressed) cache=\(memory.cached) swap=\(String(describing: memory.swap)) pressure=\(memory.pressure.map(AppLanguage.english.pressure) ?? "?")")
         print("Live disk bytes: total=\(disk.total) used=\(disk.used) available=\(disk.available)")
         if let current = second.network, let previous = first.network {
             let speed = Throughput(delta: counterDelta(current: current, previous: previous), elapsed: 1)

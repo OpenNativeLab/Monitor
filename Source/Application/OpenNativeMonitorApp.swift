@@ -104,7 +104,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
                 self?.updateStatusItem(state, selection: configuration.0, mode: configuration.1, lang: configuration.2, colored: configuration.3)
             }
             .store(in: &subscriptions)
-        preferences.$language.removeDuplicates()
+        preferences.$language
             .sink { [weak self] language in
                 self?.updateAppMenu(language)
                 self?.miniWindow?.title = language("OpenNative Monitor 迷你监控", "OpenNative Monitor Mini")
@@ -163,6 +163,12 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
         }
         monitor.onPeripheralEvent = { [weak self] kind, title in self?.history.recordRunEvent(kind, note: title) }
         alerts.connect()
+        NotificationCenter.default.publisher(for: NSLocale.currentLocaleDidChangeNotification)
+            .sink { [weak self] _ in
+                guard let self, self.preferences.language == .system else { return }
+                self.preferences.language = .system
+            }
+            .store(in: &subscriptions)
         let workspace = NSWorkspace.shared.notificationCenter
         workspace.addObserver(self, selector: #selector(systemWillSleep(_:)), name: NSWorkspace.willSleepNotification, object: nil)
         workspace.addObserver(self, selector: #selector(systemDidWake(_:)), name: NSWorkspace.didWakeNotification, object: nil)
@@ -336,8 +342,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
                 openDashboard: { [weak self] in self?.showDashboard() },
                 openMini: { [weak self] in self?.showMini() },
                 openSettings: { [weak self] in self?.showSettings() }
-            ).environment(\.appLanguage, preferences.language)
-                .environment(\.locale, Locale(identifier: preferences.language.rawValue)))
+            ))
             controller.sizingOptions = []
             popover.contentViewController = controller
             popover.contentSize = size

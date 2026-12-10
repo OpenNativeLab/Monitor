@@ -59,7 +59,7 @@ enum DiagnosticKind: String, Codable, CaseIterable, Identifiable, Sendable {
         case .memory: return HistoryMetric.memoryPressure.display(value, lang)
         case .thermal: return HistoryMetric.thermal.display(value, lang)
         case .cpuHeat, .gpuHeat, .ssdHeat: return HistoryMetric.cpuTemp.display(value, lang)
-        default: return value.formatted(.number.precision(.fractionLength(0...1))) + " " + unit
+        default: return value.formatted(.number.precision(.fractionLength(0...1)).locale(lang.locale)) + " " + unit
         }
     }
 

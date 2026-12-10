@@ -66,12 +66,12 @@ struct HistoryManagementPage: View {
     private var inventory: some View {
         ArchivePanel(lang("本机数据库", "Local database")) {
             Text(store.url.path).font(.caption.monospaced()).textSelection(.enabled)
-            MetricRow(lang("数据库", "Database"), details.map { MetricFormat.bytes($0.databaseBytes) })
-            MetricRow(lang("预写日志 WAL", "Write-ahead log"), details.map { MetricFormat.bytes($0.walBytes) })
-            MetricRow(lang("系统样本", "System samples"), details.map { $0.samples.formatted() })
-            MetricRow(lang("应用分钟记录", "App-minute rows"), details.map { $0.processMinutes.formatted() })
-            MetricRow(lang("有效整机功耗样本", "Valid system power samples"), details.map { $0.powerSamples.formatted() })
-            MetricRow(lang("异常与运行事件", "Diagnostic and activity events"), details.map { $0.events.formatted() })
+            MetricRow(lang("数据库", "Database"), details.map { MetricFormat.bytes($0.databaseBytes, language: lang) })
+            MetricRow(lang("预写日志 WAL", "Write-ahead log"), details.map { MetricFormat.bytes($0.walBytes, language: lang) })
+            MetricRow(lang("系统样本", "System samples"), details.map { $0.samples.formatted(.number.locale(lang.locale)) })
+            MetricRow(lang("应用分钟记录", "App-minute rows"), details.map { $0.processMinutes.formatted(.number.locale(lang.locale)) })
+            MetricRow(lang("有效整机功耗样本", "Valid system power samples"), details.map { $0.powerSamples.formatted(.number.locale(lang.locale)) })
+            MetricRow(lang("异常与运行事件", "Diagnostic and activity events"), details.map { $0.events.formatted(.number.locale(lang.locale)) })
             MetricRow(lang("首条 / 末条记录", "First / last record"), details.flatMap { item in
                 guard let first = item.first, let last = item.last else { return nil }
                 return lang.date(first, time: .standard) + " / " + lang.date(last, time: .standard)
@@ -98,7 +98,7 @@ struct HistoryManagementPage: View {
             let inventory = try await store.inventory()
             if !Task.isCancelled { details = inventory }
         } catch {
-            if !Task.isCancelled { outcome = error.localizedDescription }
+            if !Task.isCancelled { outcome = lang.operationError(error.localizedDescription) }
         }
     }
 
@@ -131,7 +131,7 @@ struct HistoryManagementPage: View {
                 outcome = try await work()
                 await loadInventory()
             } catch {
-                outcome = error.localizedDescription
+                outcome = lang.operationError(error.localizedDescription)
             }
         }
     }

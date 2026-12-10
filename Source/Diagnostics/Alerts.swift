@@ -112,13 +112,13 @@ final class AlertDelivery: NSObject, ObservableObject, UNUserNotificationCenterD
         }
     }
 
-    func request() {
+    func request(_ language: AppLanguage) {
         Task {
             error = nil
             do {
                 _ = try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
             } catch {
-                self.error = error.localizedDescription
+                self.error = language.operationError(error.localizedDescription)
             }
             authorization = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
         }
@@ -137,7 +137,7 @@ final class AlertDelivery: NSObject, ObservableObject, UNUserNotificationCenterD
         for event in events {
             let title = language("OpenNative Monitor 异常提醒", "OpenNative Monitor alert")
             let body = "\(event.kind.metric.title(language)) · \(event.kind.metric.display(event.value, language))"
-            deliver(title: title, body: body)
+            deliver(title: title, body: body, language: language)
         }
     }
 
@@ -149,7 +149,7 @@ final class AlertDelivery: NSObject, ObservableObject, UNUserNotificationCenterD
             let title = language("OpenNative Monitor 诊断提醒", "OpenNative Monitor diagnostic alert")
             let body = event.kind.title(language) + " · " + event.kind.format(event.triggerValue, language)
                 + (event.application.map { " · " + $0 } ?? "")
-            deliver(title: title, body: body)
+            deliver(title: title, body: body, language: language)
         }
     }
 
@@ -158,14 +158,14 @@ final class AlertDelivery: NSObject, ObservableObject, UNUserNotificationCenterD
             error = language("请先在系统提示中授权通知。", "Allow notifications in the system prompt first.")
             return
         }
-        deliver(title: "OpenNative Monitor", body: language("这是一条本地测试通知。", "This is a local test notification."))
+        deliver(title: "OpenNative Monitor", body: language("这是一条本地测试通知。", "This is a local test notification."), language: language)
     }
 
     private var allowsNotifications: Bool {
         authorization == .authorized || authorization == .provisional
     }
 
-    private func deliver(title: String, body: String) {
+    private func deliver(title: String, body: String, language: AppLanguage) {
         Task {
             let content = UNMutableNotificationContent()
             content.title = title
@@ -178,7 +178,7 @@ final class AlertDelivery: NSObject, ObservableObject, UNUserNotificationCenterD
                 lastDelivered = .now
                 error = nil
             } catch {
-                self.error = error.localizedDescription
+                self.error = language.operationError(error.localizedDescription)
             }
         }
     }

@@ -127,7 +127,7 @@ struct OverviewContent: View {
                        end: trend.end, duration: Double(liveRange), ceiling: 100,
                        height: density == .compact ? 126 : 168, summary: density == .detailed, fixedCeiling: true,
                        precision: { $0.formatted(.number.precision(.fractionLength(2))) + " %" },
-                       format: { MetricFormat.percent($0 / 100) })
+                       format: { MetricFormat.percent($0 / 100, language: lang) })
         }
     }
 
@@ -155,7 +155,7 @@ struct OverviewContent: View {
     private func diagnosticsSummary(_ counts: [DiagnosticLevel: Int]) -> some View {
         ArchivePanel(lang("系统诊断", "Diagnostics")) {
             ForEach(DiagnosticLevel.allCases) { level in
-                MetricRow(level.title(lang), counts.isEmpty ? nil : (counts[level] ?? 0).formatted())
+                MetricRow(level.title(lang), counts.isEmpty ? nil : (counts[level] ?? 0).formatted(.number.locale(lang.locale)))
             }
             Button(lang("查看诊断", "View diagnostics")) { select(.diagnostics) }
                 .buttonStyle(.link)
@@ -168,7 +168,7 @@ struct OverviewContent: View {
                 Text(lang("等待进程采样", "Waiting for process observations")).font(.caption).foregroundStyle(.secondary)
             }
             ForEach(leaders) { app in
-                MetricRow(app.name, app.cpu.map(MetricFormat.percent))
+                MetricRow(app.name, app.cpu.map { MetricFormat.percent($0, language: lang) })
                     .help(app.name)
             }
             Button(lang("查看进程与应用", "View processes and apps")) { select(.applications) }
@@ -203,7 +203,7 @@ struct OverviewContent: View {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 113), spacing: 10, alignment: .leading)], spacing: 10) {
                 deviceField(lang("Mac 型号标识", "Mac model identifier"), device.model ?? lang.unavailable)
                 deviceField(lang("芯片", "Chip"), device.chip ?? lang.unavailable)
-                deviceField(lang("物理内存", "Physical memory"), MetricFormat.memory(device.memory))
+                deviceField(lang("物理内存", "Physical memory"), MetricFormat.memory(device.memory, language: lang))
                 deviceField(lang("系统版本", "System"), device.system)
                 deviceField(lang("运行时间", "Uptime"), MetricFormat.uptime(reading.uptime, lang))
             }
@@ -226,21 +226,21 @@ struct OverviewContent: View {
         func metric(_ key: HistoryMetric) -> String { key.display(key.value(from: state), lang) }
         switch page {
         case .cpu:
-            return OverviewReading(value: state.cpu.map(MetricFormat.percent) ?? "—",
+            return OverviewReading(value: state.cpu.map { MetricFormat.percent($0, language: lang) } ?? "—",
                            caption: lang("总使用率", "Total usage"), secondary: metric(.cpuTemp), emphasis: .blue, progress: state.cpu)
         case .gpu:
-            return OverviewReading(value: state.gpu.map(MetricFormat.percent) ?? "—",
+            return OverviewReading(value: state.gpu.map { MetricFormat.percent($0, language: lang) } ?? "—",
                            caption: lang("设备使用率", "Device usage"), secondary: metric(.gpuTemp), emphasis: .violet, progress: state.gpu)
         case .memory:
-            return OverviewReading(value: state.memory.map { MetricFormat.percent($0.fraction) } ?? "—",
-                           caption: state.memory.map { MetricFormat.memory($0.used) + " / " + MetricFormat.memory($0.total) } ?? lang.unavailable,
+            return OverviewReading(value: state.memory.map { MetricFormat.percent($0.fraction, language: lang) } ?? "—",
+                           caption: state.memory.map { MetricFormat.memory($0.used, language: lang) + " / " + MetricFormat.memory($0.total, language: lang) } ?? lang.unavailable,
                            secondary: state.memory?.pressure.map(lang.pressure), emphasis: .mint, progress: state.memory?.fraction)
         case .storage:
-            return OverviewReading(value: state.disk.map { MetricFormat.percent($0.fraction) } ?? "—",
-                           caption: state.disk.map { lang("可用 ", "Free ") + MetricFormat.bytes($0.available) } ?? lang.unavailable,
+            return OverviewReading(value: state.disk.map { MetricFormat.percent($0.fraction, language: lang) } ?? "—",
+                           caption: state.disk.map { lang("可用 ", "Free ") + MetricFormat.bytes($0.available, language: lang) } ?? lang.unavailable,
                            secondary: lang("SSD 温度 ", "SSD temp ") + metric(.ssdTemp), emphasis: .amber, progress: state.disk?.fraction)
         case .network:
-            return OverviewReading(value: state.network.map { MetricFormat.speed($0.incoming) } ?? "—",
+            return OverviewReading(value: state.network.map { MetricFormat.speed($0.incoming, language: lang) } ?? "—",
                            caption: lang("下载", "Download"), secondary: lang("上传 ", "Upload ") + metric(.upload), emphasis: .blue)
         case .sensors:
             return OverviewReading(value: state.hardware.cpuTemperature.map { HistoryMetric.cpuTemp.display($0, lang) } ?? "—",
@@ -374,7 +374,7 @@ struct AboutPage: View {
                 path(lang("当前应用路径", "Running app path"), Bundle.main.bundleURL.path)
             }
             ArchivePanel(lang("本地数据", "Local data")) {
-                MetricRow(lang("实际数据库占用", "Allocated database space"), bytes.map(MetricFormat.bytes))
+                MetricRow(lang("实际数据库占用", "Allocated database space"), bytes.map { MetricFormat.bytes($0, language: lang) })
                 path(lang("数据库路径", "Database path"), store.url.path)
                 Button { Task { bytes = await store.allocatedBytes() } } label: {
                     Label(lang("刷新大小", "Refresh size"), systemImage: "arrow.clockwise")

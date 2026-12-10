@@ -43,20 +43,20 @@ struct DiskAnalysisPage: View {
                 if scan != nil {
                     ProgressView()
                     if let progress {
-                        MetricRow(lang("已检查项目", "Entries examined"), progress.visited.formatted())
-                        if !searching { MetricRow(lang("已统计磁盘块", "Allocated so far"), MetricFormat.bytes(progress.total.allocated)) }
+                        MetricRow(lang("已检查项目", "Entries examined"), progress.visited.formatted(.number.locale(lang.locale)))
+                        if !searching { MetricRow(lang("已统计磁盘块", "Allocated so far"), MetricFormat.bytes(progress.total.allocated, language: lang)) }
                     }
                 }
                 if let report {
                     if report.cancelled { Text(lang("已取消 · 局部结果", "Cancelled · partial results")).foregroundStyle(.secondary) }
-                    MetricRow(lang("逻辑总量", "Logical total"), MetricFormat.bytes(report.total.logical))
-                    MetricRow(lang("磁盘块总量", "Allocated total"), MetricFormat.bytes(report.total.allocated))
-                    MetricRow(lang("权限或读取错误", "Permission or I/O errors"), report.permissionOrIOErrors.formatted())
+                    MetricRow(lang("逻辑总量", "Logical total"), MetricFormat.bytes(report.total.logical, language: lang))
+                    MetricRow(lang("磁盘块总量", "Allocated total"), MetricFormat.bytes(report.total.allocated, language: lang))
+                    MetricRow(lang("权限或读取错误", "Permission or I/O errors"), report.permissionOrIOErrors.formatted(.number.locale(lang.locale)))
                     MetricRow(lang("跳过的符号链接 / 重复硬链接", "Symlinks / duplicate hard links skipped"),
-                              "\(report.symlinks.formatted()) / \(report.duplicateLinks.formatted())")
+                              "\(report.symlinks.formatted(.number.locale(lang.locale))) / \(report.duplicateLinks.formatted(.number.locale(lang.locale)))")
                     if report.otherVolume + report.limited > 0 {
                         MetricRow(lang("其他卷 / 达扫描限制", "Other volumes / safety limits"),
-                                  "\(report.otherVolume.formatted()) / \(report.limited.formatted())")
+                                  "\(report.otherVolume.formatted(.number.locale(lang.locale))) / \(report.limited.formatted(.number.locale(lang.locale)))")
                     }
                 }
                 Text(lang("只检查选定目录的元数据。硬链接按 inode 计一次，计入首次遇到的目录。稀疏文件的两种大小分开显示。APFS 克隆可能共享块，独占空间不可从这些元数据确定。",
@@ -66,13 +66,13 @@ struct DiskAnalysisPage: View {
             if let root {
                 searchControls(root)
                 if let result = searchReport, let matches = result.matches {
-                    let title = lang("匹配文件", "Matching files") + " · " + matches.count.formatted()
+                    let title = lang("匹配文件", "Matching files") + " · " + matches.count.formatted(.number.locale(lang.locale))
                     if result.cancelled {
                         Text(lang("搜索已取消 · 部分匹配", "Search cancelled · partial matches")).foregroundStyle(.secondary)
                     }
                     if result.permissionOrIOErrors > 0 || result.otherVolume > 0 || result.limited > 0 {
                         MetricRow(lang("未检查的路径", "Paths skipped"),
-                                  (result.permissionOrIOErrors + result.otherVolume + result.limited).formatted())
+                                  (result.permissionOrIOErrors + result.otherVolume + result.limited).formatted(.number.locale(lang.locale)))
                     }
                     ranked(title, entries: matches.entries, sort: false)
                     if matches.count > matches.entries.count {
@@ -136,7 +136,7 @@ struct DiskAnalysisPage: View {
             switch result {
             case .success(let report):
                 if query == nil { self.report = report } else { searchReport = report }
-            case .failure(let failure): error = failure.localizedDescription
+            case .failure(let failure): error = lang.operationError(failure.localizedDescription)
             }
             scan = nil
             paused = false
@@ -199,8 +199,8 @@ struct DiskAnalysisPage: View {
     }
 
     private func sizes(_ size: ScanSize) -> String {
-        lang("逻辑", "Logical") + " " + MetricFormat.bytes(size.logical) + " · "
-            + lang("磁盘块", "Allocated") + " " + MetricFormat.bytes(size.allocated)
+        lang("逻辑", "Logical") + " " + MetricFormat.bytes(size.logical, language: lang) + " · "
+            + lang("磁盘块", "Allocated") + " " + MetricFormat.bytes(size.allocated, language: lang)
     }
 }
 
@@ -221,18 +221,18 @@ struct APFSPanel: View {
                 ForEach(topology.containers) { container in
                     VStack(alignment: .leading, spacing: 7) {
                         Text(container.id).font(.headline.monospaced())
-                        MetricRow(lang("容器容量", "Container capacity"), container.capacity.map(MetricFormat.bytes))
-                        MetricRow(lang("容器已用", "Container used"), container.used.map(MetricFormat.bytes))
+                        MetricRow(lang("容器容量", "Container capacity"), container.capacity.map { MetricFormat.bytes($0, language: lang) })
+                        MetricRow(lang("容器已用", "Container used"), container.used.map { MetricFormat.bytes($0, language: lang) })
                         if container.stores.isEmpty { MetricRow(lang("物理位置", "Physical backing"), lang("未知", "Unknown")) }
                         ForEach(container.stores) { store in
                             MetricRow(lang("物理盘 / 分区", "Physical disk / partition"),
                                       (store.physicalDisk ?? lang("未知", "Unknown")) + " / " + store.id
-                                      + (store.capacity.map { " · " + MetricFormat.bytes($0) } ?? ""))
+                                      + (store.capacity.map { " · " + MetricFormat.bytes($0, language: lang) } ?? ""))
                         }
                         ForEach(container.volumes) { volume in
                             let state = volume.mounted == true ? lang("已挂载", "Mounted")
                                 : (volume.mountKnown ? lang("未挂载", "Unmounted") : lang("挂载状态未知", "Mount state unknown"))
-                            let value = [volume.used.map(MetricFormat.bytes), state, volume.mount].compactMap { $0 }.joined(separator: " · ")
+                            let value = [volume.used.map { MetricFormat.bytes($0, language: lang) }, state, volume.mount].compactMap { $0 }.joined(separator: " · ")
                             MetricRow((volume.name ?? lang.unavailable) + " · " + volume.id, value)
                         }
                     }
@@ -261,12 +261,12 @@ private struct SSDPanel: View {
             if hardware.ssdHealth == nil {
                 Text(lang("当前无法读取 NVMe SMART 日志。", "No NVMe SMART log is readable at present.")).font(.caption).foregroundStyle(.secondary)
             }
-            MetricRow(lang("累计读取", "Lifetime host reads"), hardware.ssdHealth?.bytesRead.map(MetricFormat.bytes))
-            MetricRow(lang("累计写入", "Lifetime host writes"), hardware.ssdHealth?.bytesWritten.map(MetricFormat.bytes))
-            MetricRow(lang("本次运行观测读取", "Observed reads this session"), hardware.sessionSSDRead.map(MetricFormat.bytes))
-            MetricRow(lang("本次运行观测写入", "Observed writes this session"), hardware.sessionSSDWrite.map(MetricFormat.bytes))
+            MetricRow(lang("累计读取", "Lifetime host reads"), hardware.ssdHealth?.bytesRead.map { MetricFormat.bytes($0, language: lang) })
+            MetricRow(lang("累计写入", "Lifetime host writes"), hardware.ssdHealth?.bytesWritten.map { MetricFormat.bytes($0, language: lang) })
+            MetricRow(lang("本次运行观测读取", "Observed reads this session"), hardware.sessionSSDRead.map { MetricFormat.bytes($0, language: lang) })
+            MetricRow(lang("本次运行观测写入", "Observed writes this session"), hardware.sessionSSDWrite.map { MetricFormat.bytes($0, language: lang) })
             MetricRow(lang("可用备用空间", "Available spare"), hardware.ssdHealth?.availableSpare.map { "\($0)%" })
-            MetricRow(lang("介质完整性错误", "Media integrity errors"), hardware.ssdHealth?.mediaErrors?.formatted())
+            MetricRow(lang("介质完整性错误", "Media integrity errors"), hardware.ssdHealth?.mediaErrors?.formatted(.number.locale(lang.locale)))
             MetricRow(lang("SMART 临界警告", "SMART critical warnings"),
                       hardware.smartWarnings.map { HistoryMetric.smartWarnings.display(Double($0), lang) })
             HStack {

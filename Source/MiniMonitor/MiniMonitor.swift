@@ -9,7 +9,7 @@ struct MiniMonitorView: View {
         if preferences.miniVisible {
             LiveMiniMonitor(monitor: monitor, configuration: preferences.mini, openDashboard: openDashboard)
                 .environment(\.appLanguage, preferences.language)
-                .environment(\.locale, Locale(identifier: preferences.language.rawValue))
+                .environment(\.locale, preferences.language.locale)
         }
     }
 }
@@ -139,7 +139,7 @@ struct MiniMonitorContent: View {
                 }
             }.font(.caption2)
             MetricPlot(series: series, end: history.last?.date ?? .now, duration: 60, ceiling: 100,
-                       height: 42, summary: false, showAxis: false, format: { MetricFormat.percent($0 / 100) })
+                       height: 42, summary: false, showAxis: false, format: { MetricFormat.percent($0 / 100, language: lang) })
         }
         .padding(6)
         .background(palette.card, in: RoundedRectangle(cornerRadius: 7))

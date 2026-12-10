@@ -21,7 +21,7 @@ Open `OpenNativeMonitor.xcodeproj` and select the shared `OpenNative Monitor` sc
 
 Monitoring uses monotonic time for counter differences and wall time for historical display. Baselines reset on sample discontinuities. Hardware records use Celsius, watts and RPM, rates are derived from consecutive valid samples, and optional fields carry missing or unsupported readings through the UI and reports. A diagnostic rule records its threshold and evidence. Associated processes are observations.
 
-Storage and preferences keep the existing software identity for compatibility. The app's capture lease is located next to the database and serves both brands. Internal legacy identifiers and executable recognition are documented in the [installation guide](../INSTALL.md#upgrade-uninstall-and-rollback).
+Storage and preferences keep the existing software identity for compatibility. The app's capture lease is located next to the database and serves versions with the shared bundle identifier. Internal legacy identifiers and executable recognition are documented in the [installation guide](INSTALL.md#upgrading-rolling-back-and-uninstalling).
 
 ## App icon
 
@@ -34,3 +34,7 @@ swiftc Source/Utilities/OpenNativeBrand.swift scripts/GenerateIcon.swift -o "$ic
 ```
 
 Review the resulting artwork, regenerate the README icon preview and rebuild the app and DMG after replacing the source.
+
+## Localization
+
+`AppLanguage` resolves the system or manual preference. English and Simplified Chinese remain at the existing call sites. The bundled `Translations.json` stores the Traditional Chinese, Korean and Japanese templates. Placeholders must keep the same numbered arguments. Use the selected locale for display formats and leave storage keys and machine-readable exports stable.

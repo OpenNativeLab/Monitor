@@ -89,8 +89,8 @@ struct SystemReport: Sendable {
             let stats = statistics[metric] ?? ReportStatistic()
             lines.append("\(metric.title(lang))  \(metric.display(stats.first, lang)) → \(metric.display(stats.last, lang))  Δ \(metric.display(stats.change, lang))  ·  \(count(stats.count))")
         }
-        let download = networkSeconds > 0 ? MetricFormat.bytes(UInt64(networkIn)) : lang.unavailable
-        let upload = networkSeconds > 0 ? MetricFormat.bytes(UInt64(networkOut)) : lang.unavailable
+        let download = networkSeconds > 0 ? MetricFormat.bytes(UInt64(networkIn), language: lang) : lang.unavailable
+        let upload = networkSeconds > 0 ? MetricFormat.bytes(UInt64(networkOut), language: lang) : lang.unavailable
         lines.append(lang("网络累计（下载 / 上传）", "Network totals (download / upload)") + "  \(download) / \(upload)")
         lines.append(lang("网络有效计数时长", "Comparable network counter time") + "  " + formatDuration(networkSeconds))
         lines.append(lang("异常事件", "Diagnostic events") + "  \(eventTotal)")
@@ -99,7 +99,7 @@ struct SystemReport: Sendable {
         lines += cpuRank.map { "  \($0.identity.name)  \($0.cpuSeconds.map(formatDuration) ?? lang.unavailable)" }
         if cpuRank.isEmpty { lines.append("  " + lang.unavailable) }
         lines.append(lang("应用排行（平均成员足迹之和）", "Application ranking (mean summed footprints)"))
-        lines += memoryRank.map { "  \($0.identity.name)  \($0.averageMemory.map { MetricFormat.bytes(UInt64($0)) } ?? lang.unavailable)" }
+        lines += memoryRank.map { "  \($0.identity.name)  \($0.averageMemory.map { MetricFormat.bytes(UInt64($0), language: lang) } ?? lang.unavailable)" }
         if memoryRank.isEmpty { lines.append("  " + lang.unavailable) }
         if !largestGaps.isEmpty {
             lines.append(lang("最长的缺失区间", "Longest missing intervals"))

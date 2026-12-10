@@ -27,13 +27,7 @@ enum MemoryPressure: Int {
     case warning = 2
     case critical = 4
 
-    var title: String {
-        switch self {
-        case .normal: "正常"
-        case .warning: "偏高"
-        case .critical: "严重"
-        }
-    }
+
 }
 
 struct MemoryUsage {

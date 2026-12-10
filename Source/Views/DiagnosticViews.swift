@@ -78,7 +78,7 @@ struct DiagnosticsPage: View {
                     HStack {
                         DiagnosticBadge(level: level)
                         Spacer()
-                        Text(archive.readings.filter { $0.level == level }.count.formatted())
+                        Text(archive.readings.filter { $0.level == level }.count.formatted(.number.locale(lang.locale)))
                             .font(.title3.weight(.semibold).monospacedDigit())
                     }
                     .padding(.horizontal, 9)
@@ -100,7 +100,7 @@ struct DiagnosticsPage: View {
                         if let event = item.evidence {
                             MetricRow(lang("已确认异常时长", "Confirmed anomaly span"), formatDuration(event.duration))
                             if let proc = event.samples.topCPU {
-                                MetricRow(lang("同期 CPU 进程", "Concurrent CPU process"), proc.name + " · " + MetricFormat.percent(proc.value))
+                                MetricRow(lang("同期 CPU 进程", "Concurrent CPU process"), proc.name + " · " + MetricFormat.percent(proc.value, language: lang))
                             }
                             if let proc = event.samples.topMemory {
                                 MetricRow(lang("同期内存进程", "Concurrent memory process"), proc.name + " · " + MetricFormat.bytes(UInt64(clamping: Int64(proc.value))))
@@ -297,7 +297,7 @@ struct EventTimelinePage: View {
             loaded = true
         } catch {
             guard query == token, filters == snapshot, !Task.isCancelled else { return }
-            self.error = error.localizedDescription
+            self.error = lang.operationError(error.localizedDescription)
         }
     }
 }
@@ -330,13 +330,13 @@ private struct EventDetails: View {
                 MetricRow(kind.rule.below ? lang("最低值", "Minimum") : lang("峰值", "Peak"), kind.format(event.samples.peak, lang))
                 MetricRow(lang("平均值", "Mean"), kind.format(event.samples.mean, lang))
             }
-            MetricRow(lang("有效异常样本", "Valid abnormal samples"), event.samples.count.formatted())
+            MetricRow(lang("有效异常样本", "Valid abnormal samples"), event.samples.count.formatted(.number.locale(lang.locale)))
             MetricRow(lang("触发指标发生数据缺失", "Missing trigger samples"),
                       event.hadMissingData ? lang("有", "Yes") : lang("无", "No"))
             Divider()
-            process(lang("CPU 占用最高进程", "Highest CPU process"), event.samples.topCPU, value: MetricFormat.percent)
+            process(lang("CPU 占用最高进程", "Highest CPU process"), event.samples.topCPU, value: { MetricFormat.percent($0, language: lang) })
             process(lang("内存占用最高进程", "Highest memory process"), event.samples.topMemory,
-                    value: { MetricFormat.bytes(UInt64($0)) })
+                    value: { MetricFormat.bytes(UInt64($0), language: lang) })
         }
         .padding(.top, 12)
         .textSelection(.enabled)
