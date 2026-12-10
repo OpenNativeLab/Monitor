@@ -25,12 +25,14 @@ Storage and preferences keep the existing software identity for compatibility. T
 
 ## App icon
 
-Xcode builds the macOS AppIcon set in `Source/Resources/Assets.xcassets`. Use a square PNG of at least 1024 px with a transparent outer margin. The generator scales the supplied artwork to standard macOS sizes. It keeps the image's alpha and does not crop or reinterpret the artwork.
+Xcode builds the approved OpenNativeLab artwork from the checked-in `Source/Resources/Assets.xcassets/AppIcon.appiconset`. Both configurations use `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon`. The published source builds with the same ten icon renditions, and the local packaging step copies the compiled icon to the disk image volume icon.
+
+For an artwork update, prepare a transparent square PNG of at least 1024 px first. The generator scales the supplied PNG to the standard macOS sizes and preserves its alpha. The original opaque artwork remains outside the tracked files.
 
 ```bash
 icon_tool_dir="$(mktemp -d)"
 swiftc Source/Utilities/OpenNativeBrand.swift scripts/GenerateIcon.swift -o "$icon_tool_dir/generate-icon"
-"$icon_tool_dir/generate-icon" Source/Resources/Assets.xcassets/AppIcon.appiconset AppIcon-source.png
+"$icon_tool_dir/generate-icon" Source/Resources/Assets.xcassets/AppIcon.appiconset "/path/to/approved-transparent.png"
 ```
 
 Review the resulting artwork, regenerate the README icon preview and rebuild the app and DMG after replacing the source.
