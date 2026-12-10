@@ -10,4 +10,6 @@
 
 版权所有 © 2026 ParkBuilds。原创代码、构建脚本、测试和文档采用 MIT 许可证，正式品牌图案及衍生素材适用独立授权，第三方材料保留各自的适用条款。分发时请随附 `LICENSE`、`BRAND_ASSETS_LICENSE.md` 和 `THIRD_PARTY_NOTICES.md`。
 
-OpenNativeLab 准备通过 Monitor 仓库发行此版本。上传及公开发布须由 Owner 另行批准。
+Owner 已在正式安装的 Build 8 上通过暂停与恢复验收。确认暂停期间未新增指标或功耗记录。恢复后新增两条指标记录，并开启新的历史采样分段。
+
+OpenNativeLab 准备通过 Monitor 私有仓库审核此候选版本。公开发布须由 Owner 另行批准。

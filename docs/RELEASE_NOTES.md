@@ -10,4 +10,6 @@ The app is signed locally with an ad hoc identity. It has no Developer ID signat
 
 Copyright © 2026 ParkBuilds. The original code, build scripts, tests and documentation are licensed under MIT. Official brand artwork and its derivatives use a separate brand assets license. Third-party materials retain their applicable terms. Keep the accompanying `LICENSE`, `BRAND_ASSETS_LICENSE.md` and `THIRD_PARTY_NOTICES.md` with this distribution.
 
-OpenNativeLab is preparing this release for the Monitor repository. Upload and public release require separate owner approval.
+The owner verified pause and resume on the installed Build 8. The confirmed pause window contained zero new metric records and zero new power records. After resuming, two metric records were written and the history started a new segment.
+
+OpenNativeLab prepared this candidate for private review in the Monitor repository. Public release requires separate owner approval.
