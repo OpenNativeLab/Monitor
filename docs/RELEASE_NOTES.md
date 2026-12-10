@@ -1,15 +1,28 @@
 # OpenNative Monitor v1.7.0 (Build 8)
 
-Local release candidate based on the frozen v1.7 Build 8 monitor. This build updates the product name, icon, project layout and distribution. The interface supports five languages, system language, live manual switching and English fallback. English and Simplified Chinese guides are included. It carries forward the menu bar dashboard, full dashboard, Mini Monitor, local diagnostic rules, application analysis, history and reports.
+[简体中文发布说明](https://github.com/OpenNativeLab/Monitor/blob/main/docs/RELEASE_NOTES_CN.md)
 
-Internal windows reuse the bundled color AppIcon. The menu bar defaults to a monochrome bracketed N and labeled CPU, GPU and RAM readings with stable spacing. Existing display modes and selections remain available.
+OpenNative Monitor is a free, open-source, native macOS system monitor for Apple Silicon. Check live readings from the menu bar, open the full dashboard for more detail, or keep the compact Mini Monitor on screen. Monitoring data and history stay on your Mac. There are no accounts, ads or subscriptions.
 
-The archive is for Apple Silicon (arm64) and targets macOS 13 or newer. The original preferences domain and SQLite path remain in use. Quit any earlier copy before opening this candidate. Installation and rollback are documented in `docs/INSTALL.md` in the source repository.
+## What you can do
 
-The app is signed locally with an ad hoc identity. It has no Developer ID signature or Apple notarization. For downloaded copies, Gatekeeper may block launch. Building the source locally is an alternative. Sensor support varies by Apple Silicon model and macOS version. The version and SHA-256 should match the accompanying manifest.
+- Track CPU and GPU usage, memory pressure, disk activity and network traffic. See temperatures, fan speeds and power where your Mac provides readings.
+- Find apps using the most resources, review local diagnostic events and compare readings over time.
+- Export history to CSV, back up the local database and view energy estimates based on available power readings.
+- Use the interface in English, Simplified Chinese, Traditional Chinese, Korean or Japanese.
 
-Copyright © 2026 ParkBuilds. The original code, build scripts, tests and documentation are licensed under MIT. Official brand artwork and its derivatives use a separate brand assets license. Third-party materials retain their applicable terms. Keep the accompanying `LICENSE`, `BRAND_ASSETS_LICENSE.md` and `THIRD_PARTY_NOTICES.md` with this distribution.
+## Requirements
 
-The owner verified pause and resume on the installed Build 8. The confirmed pause window contained zero new metric records and zero new power records. After resuming, two metric records were written and the history started a new segment.
+The DMG requires an Apple Silicon Mac (arm64) and macOS 13 or newer. This release was tested on Apple M4. Sensor availability varies by model and macOS version. Intel Macs cannot run this build.
 
-OpenNativeLab prepared this candidate for private review in the Monitor repository. Public release requires separate owner approval.
+## Install
+
+1. Download `OpenNative-Monitor-1.7.0-arm64.dmg`. Use the accompanying `SHA256SUMS.txt` to check the download.
+2. Open the DMG and drag **OpenNative Monitor.app** to your Applications folder. Quit any previous copy before replacing it.
+3. Open the app from Applications and click its icon in the macOS menu bar.
+
+The app uses a local Ad Hoc signature. It has no Apple Developer ID signature or Apple notarization, so Gatekeeper may block it on first launch. The [installation guide](https://github.com/OpenNativeLab/Monitor/blob/main/docs/INSTALL.md) covers checksum verification, Apple's per-app security guidance and building from source.
+
+## License
+
+Copyright © 2026 ParkBuilds. Original code and documentation are MIT-licensed. Official artwork has a separate brand assets license. See the accompanying `LICENSE`, `BRAND_ASSETS_LICENSE.md` and `THIRD_PARTY_NOTICES.md` files.

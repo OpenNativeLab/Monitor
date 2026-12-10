@@ -1,10 +1,10 @@
 # Changelog
 
-## v1.7.0 (Build 8, local release candidate)
+## v1.7.0 (Build 8)
 
-- Prepared an independently buildable snapshot of the frozen v1.7 Build 8 codebase.
+- Made the complete macOS app buildable from the included Xcode project.
 - Applied OpenNative Monitor branding under OpenNativeLab, including the app icon catalog and bilingual distribution documentation.
-- Unified internal brand artwork with the compiled AppIcon and added a bracketed menu bar template with a stable labeled layout.
+- Added a compact, labeled menu bar display for CPU, GPU and memory.
 - Added five interface languages with system defaults, live selection and English fallback.
 - Added English and Simplified Chinese installation guides, user guides and FAQs.
 - Kept the existing preferences, historical database and capture lease identity for upgrades.

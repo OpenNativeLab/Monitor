@@ -15,7 +15,7 @@ flowchart LR
 
 ## 方式 A：从 DMG 安装
 
-1. 在仓库的 **Releases** 区域打开已获批准的版本，下载 **OpenNative-Monitor-1.7.0-arm64.dmg** 和 **SHA256SUMS.txt**。本地交付时，两份文件位于交付目录的 `dist/brand-consistency`。
+1. 从 [v1.7.0 发布页](https://github.com/OpenNativeLab/Monitor/releases/tag/v1.7.0)下载 **OpenNative-Monitor-1.7.0-arm64.dmg** 和 **SHA256SUMS.txt**。
 2. 打开「终端」核对文件。示例使用「下载」文件夹，文件在其他位置时，先进入对应目录。
 
    ```bash
@@ -39,7 +39,7 @@ flowchart LR
 
 ## 方式 B：已安装 Xcode，一条命令部署
 
-1. 下载 Release 附带的 **Source code (zip)**，或在仓库公开后使用 **Code → Download ZIP**。在 Finder 双击 ZIP 解压，也可直接使用本地交付的源码文件夹。
+1. 从 v1.7.0 发布页下载 **Source code (zip)**，在访达双击解压。已有本地源码时，也可直接使用该源码文件夹。
 2. 打开「终端」，输入 `cd `，把解压出的文件夹从 Finder 拖入终端，然后按 Return。该目录应该包含 `OpenNativeMonitor.xcodeproj`。这一步无需 Git。
 3. 退出旧版监控，运行以下命令。
 

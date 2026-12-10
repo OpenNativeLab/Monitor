@@ -15,7 +15,7 @@ flowchart LR
 
 ## Option A. Installing from the DMG
 
-1. From the repository's **Releases** panel, open the approved release and download **OpenNative-Monitor-1.7.0-arm64.dmg** and **SHA256SUMS.txt**. For a local handoff, find both in the supplied `dist/brand-consistency` folder.
+1. From the [v1.7.0 release page](https://github.com/OpenNativeLab/Monitor/releases/tag/v1.7.0), download **OpenNative-Monitor-1.7.0-arm64.dmg** and **SHA256SUMS.txt**.
 2. Verify the files from Terminal. If you downloaded them elsewhere, open that directory first.
 
    ```bash
@@ -39,7 +39,7 @@ The default menu bar shows the bracketed N with CPU, GPU and RAM. The expanded p
 
 ## Option B. One command with Xcode
 
-1. Download the approved release's **Source code (zip)**, or choose **Code → Download ZIP** when the repository is public. Unzip it in Finder. You can also use the supplied local source folder. A Git account and Swift knowledge are unnecessary.
+1. Download **Source code (zip)** from the v1.7.0 release page and unzip it in Finder. You can also use a local source checkout. A GitHub account and Swift knowledge are unnecessary.
 2. Open Terminal. Type `cd `, drag the unzipped folder from Finder into the Terminal window, and press Return. The folder should contain `OpenNativeMonitor.xcodeproj`.
 3. Quit any running monitor. Run:
 

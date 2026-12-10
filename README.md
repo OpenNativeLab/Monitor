@@ -4,7 +4,9 @@
 
 [简体中文](README_CN.md) · [Install](docs/INSTALL.md) · [User guide](docs/USER_GUIDE.md) · [FAQ](docs/FAQ.md) · [Privacy](PRIVACY.md) · [Release notes](docs/RELEASE_NOTES.md)
 
-OpenNative Monitor is a free macOS system monitor from OpenNativeLab. See live metrics in the menu bar, review history and diagnostics in the full dashboard, or keep the Mini Monitor on screen. All three views share one sampler. The app runs locally and has no ads or subscription.
+OpenNative Monitor is a free, open-source, native macOS system monitor for Apple Silicon. See live readings in the menu bar, review history and diagnostics in the full dashboard, or keep the Mini Monitor on screen. The app processes monitoring data on your Mac. There are no accounts, ads or subscriptions.
+
+[Download v1.7.0 (Build 8)](https://github.com/OpenNativeLab/Monitor/releases/tag/v1.7.0) · [Build from source](docs/INSTALL.md#option-b-one-command-with-xcode)
 
 ![OpenNative Monitor menu bar dashboard with synthetic demo data](docs/images/menu-dashboard.png)
 
@@ -29,16 +31,16 @@ OpenNative Monitor is a free macOS system monitor from OpenNativeLab. See live m
 
 | Configuration | Status |
 | --- | --- |
-| macOS 13 or newer, Apple Silicon | Build target. Candidate built on macOS 27.2.1 with Xcode 27.2. Older macOS versions have not been checked in this pass. |
-| Base Apple M4 | The frozen baseline was exercised on M4. The candidate was rebuilt and tested on the same architecture. Availability still depends on macOS and sensor access. |
-| Other Apple Silicon and Mac notebooks | System collectors are enabled. Model-specific sensors, battery and peripheral readings need hardware verification. |
+| Apple Silicon, macOS 13 or newer | Required for the arm64 download. |
+| Apple M4 | Tested. Available sensor readings depend on the macOS version and hardware access. |
+| Other Apple Silicon models | Hardware readings such as battery, fan and power metrics depend on the model. |
 | Intel Macs | The v1.7.0 distribution is arm64 and does not run on Intel. |
 
 Hardware interfaces may change with macOS. CPU temperature averages validated sensors, and the corresponding logical core is unknown. Core frequencies are cluster-level readings. NVMe SMART with zero critical warnings only describes the warning field. Energy reports integrate valid system power samples within continuous intervals and show coverage. Application group memory sums sampled footprints and can include shared pages. APFS clone-exclusive storage is unavailable.
 
 ## Install
 
-[Download and install the DMG](docs/INSTALL.md#option-a-installing-from-the-dmg) or [build from source](docs/INSTALL.md#option-b-one-command-with-xcode). The candidate app is locally ad hoc signed. A downloaded DMG may encounter Gatekeeper restrictions. Building locally from reviewed source is available as an alternative.
+Download the [v1.7.0 DMG](https://github.com/OpenNativeLab/Monitor/releases/tag/v1.7.0), open it in Finder and copy the app to Applications. The app is locally Ad Hoc signed, with no Apple Developer ID signature or Apple notarization. For checksum verification, Gatekeeper guidance and local builds, see the [installation guide](docs/INSTALL.md).
 
 ## Permissions and privacy
 
@@ -50,8 +52,6 @@ Monitoring history stays on your Mac. The app includes no analytics upload. See 
 
 Use the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md) or the [feature request template](.github/ISSUE_TEMPLATE/feature_request.md). See [security reporting](SECURITY.md) for suspected vulnerabilities.
 
-## Release status
-
-OpenNative Monitor v1.7.0 (Build 8) is prepared for `OpenNativeLab/Monitor`. Upload and public release require separate owner approval.
+## License
 
 The original source code, build scripts, tests and documentation are licensed under [MIT](LICENSE). Copyright © 2026 ParkBuilds. The official icon and its derivatives have a separate [brand assets license](BRAND_ASSETS_LICENSE.md). [Third-party notices](THIRD_PARTY_NOTICES.md) describe the applicable upstream terms.

@@ -4,7 +4,9 @@
 
 [English](README.md) · [安装](docs/INSTALL_CN.md) · [使用指南](docs/USER_GUIDE_CN.md) · [常见问题](docs/FAQ_CN.md) · [隐私](PRIVACY.md) · [发布说明](docs/RELEASE_NOTES_CN.md)
 
-OpenNative Monitor 是 OpenNativeLab 准备开源发布的 macOS 系统监控应用。软件免费，在本机运行，无广告或订阅。通过菜单栏查看实时读数，通过完整看板查看历史和诊断，也可以单独打开迷你监控。三个界面共用同一采集服务。
+OpenNative Monitor 是一款面向 Apple Silicon 的免费、开源、原生 macOS 系统监控应用。可从菜单栏查看实时读数，在完整看板查看历史和诊断，也可单独打开迷你监控。监控数据在本机处理，无需账号，无广告或订阅。
+
+[下载 v1.7.0（Build 8）](https://github.com/OpenNativeLab/Monitor/releases/tag/v1.7.0) · [源码编译](docs/INSTALL_CN.md)
 
 ![OpenNative Monitor 菜单栏看板，演示数据](docs/images/menu-dashboard.png)
 
@@ -29,16 +31,16 @@ OpenNative Monitor 是 OpenNativeLab 准备开源发布的 macOS 系统监控应
 
 | 配置 | 状态 |
 | --- | --- |
-| Apple Silicon，macOS 13 或更新 | 工程部署目标。本轮编译环境为 macOS 27.2.1 和 Xcode 27.2。最低系统版本待实机核验。 |
-| 基础 Apple M4 | 冻结基线在 M4 实测，发布候选在相同架构上重新编译和测试。传感器可用性受 macOS 和接口权限影响。 |
-| 其他 Apple Silicon 和 MacBook | 通用采集按能力启用。机型专属传感器、电池及外接设备需要实物验证。 |
+| Apple Silicon，macOS 13 或更新 | arm64 安装包的系统要求。 |
+| Apple M4 | 已实测。传感器读数取决于 macOS 版本及硬件接口权限。 |
+| 其他 Apple Silicon 机型 | 电池、风扇和功耗等硬件读数取决于机型。 |
 | Intel Mac | v1.7.0 安装包仅包含 arm64。 |
 
 CPU 温度是有效探头的平均值，对应的逻辑核心未知。CPU 频率以核心簇为单位。NVMe SMART 的临界警告为零只表示该字段无警告。能耗仅对连续区间内的有效整机功耗积分，并显示覆盖率。应用组的内存占用按进程足迹相加，可能包含共享页。APFS 克隆独占的物理空间不可确定。
 
 ## 安装
 
-[安装教程](docs/INSTALL_CN.md)提供 DMG、Xcode 和终端三种方式。安装包为本地 Ad Hoc 签名，未获 Apple 公证。遇到 Gatekeeper 限制时，可审阅源码后在本机编译。
+下载 [v1.7.0 DMG](https://github.com/OpenNativeLab/Monitor/releases/tag/v1.7.0)，在访达打开后把 App 拖入「应用程序」。软件采用本地 Ad Hoc 签名，未经 Apple Developer ID 签名或公证。校验步骤、Gatekeeper 说明和源码编译方法见[安装指南](docs/INSTALL_CN.md)。
 
 ## 权限与隐私
 
@@ -50,8 +52,6 @@ CPU 温度是有效探头的平均值，对应的逻辑核心未知。CPU 频率
 
 使用 [Bug Report 模板](.github/ISSUE_TEMPLATE/bug_report.md) 或 [功能建议模板](.github/ISSUE_TEMPLATE/feature_request.md)。安全问题请参阅[安全反馈说明](SECURITY.md)。
 
-## 发布状态
-
-OpenNative Monitor v1.7.0（Build 8）计划发布至 `OpenNativeLab/Monitor`。上传及公开发布须由 Owner 另行批准。
+## 许可证
 
 原创代码、构建脚本、测试与文档采用 [MIT 许可证](LICENSE)。版权所有 © 2026 ParkBuilds。正式图标及其衍生素材适用独立的[品牌资源授权](BRAND_ASSETS_LICENSE.md#opennative-品牌资源授权)。第三方材料适用[各自的许可证及版权声明](THIRD_PARTY_NOTICES.md)。
