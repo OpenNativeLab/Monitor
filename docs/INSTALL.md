@@ -1,6 +1,6 @@
 # Install OpenNative Monitor
 
-[简体中文](INSTALL_CN.md) · [User guide](USER_GUIDE.md) · [FAQ](FAQ.md)
+[简体中文](INSTALL_CN.md) · [Build and Customize with Xcode](XCODE_GUIDE.md) · [User guide](USER_GUIDE.md) · [FAQ](FAQ.md)
 
 Use an Apple Silicon Mac with macOS 13 or newer. Check the chip under Apple menu → About This Mac. The supplied DMG is arm64. The Xcode version you install must support the version of macOS on your Mac.
 
@@ -37,6 +37,8 @@ The default menu bar shows the bracketed N with CPU, GPU and RAM. The expanded p
 
 ![The OpenNative Monitor menu bar panel after launch, with labeled example data](images/menu-dashboard.png)
 
+Public links work once the repository is public and the release is published. While it is a private draft, a signed-in user with repository access can download from the draft's **Assets** section. A 404 on the public link can reflect this access state.
+
 ## Option B. One command with Xcode
 
 1. Download **Source code (zip)** from the v1.7.0 release page and unzip it in Finder. You can also use a local source checkout. A GitHub account and Swift knowledge are unnecessary.
@@ -48,7 +50,7 @@ The default menu bar shows the bracketed N with CPU, GPU and RAM. The expanded p
    open "$HOME/Applications/OpenNative Monitor.app"
    ```
 
-   The script builds Release, verifies its Ad Hoc signature, then installs to your user Applications folder. Build only with `./scripts/build.sh`. In Xcode you can instead open `OpenNativeMonitor.xcodeproj`, select **OpenNative Monitor** and **My Mac**, and build the **Release** configuration.
+   The script builds Release, verifies its Ad Hoc signature, then installs to your user Applications folder. Build only with `./scripts/build.sh`. For the GUI workflow, see [Build and Customize with Xcode](XCODE_GUIDE.md).
 
 ## Option C. Set up Xcode from scratch
 

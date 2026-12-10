@@ -2,11 +2,13 @@
 
 <img src="docs/images/icon.png" width="72" alt="OpenNative Monitor">
 
-[English](README.md) · [安装](docs/INSTALL_CN.md) · [使用指南](docs/USER_GUIDE_CN.md) · [常见问题](docs/FAQ_CN.md) · [隐私](PRIVACY.md) · [发布说明](docs/RELEASE_NOTES_CN.md)
+[下载 DMG](https://github.com/OpenNativeLab/Monitor/releases/download/v1.7.0/OpenNative-Monitor-1.7.0-arm64.dmg) · [安装指南](docs/INSTALL_CN.md) · [使用 Xcode 构建和定制](docs/XCODE_GUIDE_CN.md) · [English](README.md)
 
 OpenNative Monitor 是一款面向 Apple Silicon 的免费、开源、原生 macOS 系统监控应用。可从菜单栏查看实时读数，在完整看板查看历史和诊断，也可单独打开迷你监控。监控数据在本机处理，无需账号，无广告或订阅。
 
-[下载 v1.7.0（Build 8）](https://github.com/OpenNativeLab/Monitor/releases/tag/v1.7.0) · [源码编译](docs/INSTALL_CN.md)
+仓库公开且 v1.7.0 正式发布后，可通过直链公开下载。私有草稿阶段，请用有仓库访问权限的账号登录，从草稿的 **Assets** 区域下载。此阶段公开链接返回 404 时，表示当前访问者无法下载。
+
+[使用指南](docs/USER_GUIDE_CN.md) · [常见问题](docs/FAQ_CN.md) · [隐私](PRIVACY.md) · [发布说明](docs/RELEASE_NOTES_CN.md)
 
 ![OpenNative Monitor 菜单栏看板，演示数据](docs/images/menu-dashboard.png)
 

@@ -17,11 +17,13 @@ The DMG requires an Apple Silicon Mac (arm64) and macOS 13 or newer. This releas
 
 ## Install
 
-1. Download `OpenNative-Monitor-1.7.0-arm64.dmg`. Use the accompanying `SHA256SUMS.txt` to check the download.
+1. [Download the v1.7.0 DMG](https://github.com/OpenNativeLab/Monitor/releases/download/v1.7.0/OpenNative-Monitor-1.7.0-arm64.dmg). Use the accompanying `SHA256SUMS.txt` to check the download.
 2. Open the DMG and drag **OpenNative Monitor.app** to your Applications folder. Quit any previous copy before replacing it.
 3. Open the app from Applications and click its icon in the macOS menu bar.
 
-The app uses a local Ad Hoc signature. It has no Apple Developer ID signature or Apple notarization, so Gatekeeper may block it on first launch. The [installation guide](https://github.com/OpenNativeLab/Monitor/blob/main/docs/INSTALL.md) covers checksum verification, Apple's per-app security guidance and building from source.
+The direct link is public once the repository and release are public. While the release is a private draft, sign in with repository access and download from **Assets** on the draft page. The public link can return 404 until then.
+
+The app uses a local Ad Hoc signature. It has no Apple Developer ID signature or Apple notarization, so Gatekeeper may block it on first launch. See the [Installation Guide](https://github.com/OpenNativeLab/Monitor/blob/main/docs/INSTALL.md) for checksum verification and Apple's per-app security guidance, or [Build and Customize with Xcode](https://github.com/OpenNativeLab/Monitor/blob/main/docs/XCODE_GUIDE.md) for the GUI workflow.
 
 ## License
 

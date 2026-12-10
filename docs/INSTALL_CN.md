@@ -1,6 +1,6 @@
 # 安装 OpenNative Monitor
 
-[English](INSTALL.md) · [使用指南](USER_GUIDE_CN.md) · [常见问题](FAQ_CN.md)
+[English](INSTALL.md) · [使用 Xcode 构建和定制](XCODE_GUIDE_CN.md) · [使用指南](USER_GUIDE_CN.md) · [常见问题](FAQ_CN.md)
 
 需要 Apple Silicon Mac 和 macOS 13 或更新版本。打开苹果菜单 →「关于本机」查看芯片。这里提供的是 arm64 安装包。源码编译所用的 Xcode 也需要适配你的 macOS 版本。
 
@@ -37,6 +37,8 @@ flowchart LR
 
 ![启动后点击菜单栏 N 图标可见的面板，图中数值为演示数据](images/menu-dashboard.png)
 
+仓库公开且版本正式发布后，可通过公开链接下载。私有草稿阶段，请使用有仓库访问权限的账号登录，从草稿的 **Assets** 区域下载。此时公开链接返回 404，可能是因为当前访问者没有草稿访问权限。
+
 ## 方式 B：已安装 Xcode，一条命令部署
 
 1. 从 v1.7.0 发布页下载 **Source code (zip)**，在访达双击解压。已有本地源码时，也可直接使用该源码文件夹。
@@ -48,7 +50,7 @@ flowchart LR
    open "$HOME/Applications/OpenNative Monitor.app"
    ```
 
-   脚本构建 Release、校验本地 Ad Hoc 签名，然后安装到个人应用程序目录。只编译可执行 `./scripts/build.sh`。也可在 Xcode 打开 `OpenNativeMonitor.xcodeproj`，选择 **OpenNative Monitor** 和 **My Mac**，以 **Release** 配置构建。
+   脚本构建 Release、校验本地 Ad Hoc 签名，然后安装到个人应用程序目录。只编译可执行 `./scripts/build.sh`。图形界面操作见[使用 Xcode 构建和定制](XCODE_GUIDE_CN.md)。
 
 ## 方式 C：从零安装 Xcode
 

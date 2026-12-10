@@ -2,11 +2,13 @@
 
 <img src="docs/images/icon.png" width="72" alt="OpenNative Monitor">
 
-[简体中文](README_CN.md) · [Install](docs/INSTALL.md) · [User guide](docs/USER_GUIDE.md) · [FAQ](docs/FAQ.md) · [Privacy](PRIVACY.md) · [Release notes](docs/RELEASE_NOTES.md)
+[Download DMG](https://github.com/OpenNativeLab/Monitor/releases/download/v1.7.0/OpenNative-Monitor-1.7.0-arm64.dmg) · [Installation Guide](docs/INSTALL.md) · [Build and Customize with Xcode](docs/XCODE_GUIDE.md) · [简体中文](README_CN.md)
 
 OpenNative Monitor is a free, open-source, native macOS system monitor for Apple Silicon. See live readings in the menu bar, review history and diagnostics in the full dashboard, or keep the Mini Monitor on screen. The app processes monitoring data on your Mac. There are no accounts, ads or subscriptions.
 
-[Download v1.7.0 (Build 8)](https://github.com/OpenNativeLab/Monitor/releases/tag/v1.7.0) · [Build from source](docs/INSTALL.md#option-b-one-command-with-xcode)
+The direct download is available to the public once the repository is public and v1.7.0 is published. While the release is a private draft, sign in with repository access and open its **Assets** section. A 404 on the public link at that stage indicates that the download is unavailable to that visitor.
+
+[User guide](docs/USER_GUIDE.md) · [FAQ](docs/FAQ.md) · [Privacy](PRIVACY.md) · [Release notes](docs/RELEASE_NOTES.md)
 
 ![OpenNative Monitor menu bar dashboard with synthetic demo data](docs/images/menu-dashboard.png)
 
