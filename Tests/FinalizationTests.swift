@@ -1,9 +1,41 @@
+import AppKit
 import Darwin
 import Foundation
 import SQLite3
 import XCTest
 
 final class FinalizationTests: XCTestCase {
+    @MainActor func testBrandedMenuDefaultWidthAndExistingMode() {
+        let suite = "com.parkmonitor.menubar-brand-test." + UUID().uuidString
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        XCTAssertEqual(Preferences(defaults: defaults).statusMode, .labeled)
+        defaults.set(StatusMode.standard.rawValue, forKey: "statusMode")
+        XCTAssertEqual(Preferences(defaults: defaults).statusMode, .standard)
+
+        let items = StatusMode.labeled.items(inOrder: [.disk, .memory])
+        XCTAssertEqual(items, [.cpu, .gpu, .memory])
+        var state = MonitorState()
+        state.isPaused = false
+        state.cpu = 0.19
+        state.gpu = 0.28
+        state.memory = MemoryUsage(total: 100, application: 50, wired: 20,
+                                   compressed: 16, cached: 8, free: 6, swap: nil, pressure: nil)
+        for language in AppLanguage.allCases {
+            let values = items.map { $0.menuValue(in: state, language: language, compact: true) }
+            let status = LabeledMenuTitle.make(items: items, readings: values)
+            let label = status.string.replacingOccurrences(of: "\u{2007}", with: "")
+            XCTAssertEqual(label, "CPU 19%  GPU 28%  RAM 86%")
+        }
+
+        let narrow = LabeledMenuTitle.make(items: items, readings: ["0%", "9%", "1%"])
+        let wide = LabeledMenuTitle.make(items: items, readings: ["100%", "100%", "100%"])
+        XCTAssertEqual(narrow.size().width, wide.size().width, accuracy: 1)
+        XCTAssertLessThan(LabeledMenuTitle.statusLength(iconWidth: 20), 224)
+        let paused = LabeledMenuTitle.make(items: items, readings: ["—", "—", "—"])
+        XCTAssertLessThan(paused.size().width + 20, LabeledMenuTitle.statusLength(iconWidth: 20))
+    }
+
     func testSupportedSystemLanguagesAndEnglishFallback() {
         XCTAssertEqual(AppLanguage.systemLanguage("en-GB"), .english)
         XCTAssertEqual(AppLanguage.systemLanguage("zh-CN"), .chinese)

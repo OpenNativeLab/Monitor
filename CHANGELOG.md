@@ -4,6 +4,7 @@
 
 - Prepared an independently buildable snapshot of the frozen v1.7 Build 8 codebase.
 - Applied OpenNative Monitor branding under OpenNativeLab, including the app icon catalog and bilingual distribution documentation.
+- Unified internal brand artwork with the compiled AppIcon and added a bracketed menu bar template with a stable labeled layout.
 - Added five interface languages with system defaults, live selection and English fallback.
 - Added English and Simplified Chinese installation guides, user guides and FAQs.
 - Kept the existing preferences, historical database and capture lease identity for upgrades.

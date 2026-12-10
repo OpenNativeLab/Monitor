@@ -179,6 +179,7 @@ struct OverviewContent: View {
     private func hero(_ reading: HeroReading) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top, spacing: 10) {
+                OpenNativeAppIcon(size: 44)
                 VStack(alignment: .leading, spacing: 5) {
                     Text(lang("系统总览", "System overview"))
                         .font(.system(size: 29, weight: .semibold))
@@ -366,7 +367,10 @@ struct AboutPage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ArchiveTitle(lang("关于软件", "About"))
+            HStack(spacing: 9) {
+                OpenNativeAppIcon(size: 42)
+                ArchiveTitle(lang("关于软件", "About"))
+            }
             ArchivePanel("OpenNative Monitor") {
                 MetricRow(lang("开发者", "Developer"), "OpenNativeLab")
                 MetricRow(lang("版本", "Version"), Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)

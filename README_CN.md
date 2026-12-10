@@ -12,6 +12,8 @@ OpenNative Monitor 是 OpenNativeLab 准备开源发布的 macOS 系统监控应
 
 [English](docs/images/menu-dashboard.png) · [简体中文](docs/images/menu-dashboard-zh-Hans.png) · [繁體中文](docs/images/menu-dashboard-zh-Hant.png) · [한국어](docs/images/menu-dashboard-ko.png) · [日本語](docs/images/menu-dashboard-ja.png)
 
+[顶部菜单栏](docs/images/menu-bar.png) · [迷你监控](docs/images/mini-monitor.png) · [设置](docs/images/settings.png) · [关于软件](docs/images/about.png)
+
 ## 功能
 
 - CPU 与逐核心使用率、GPU 使用率、内存压力与 Swap、磁盘及网络活动。

@@ -67,7 +67,6 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
     private var statusSignature = ""
     private var trendTime: TimeInterval?
     private var statusItem: NSStatusItem?
-    private lazy var brandImage = OpenNativeBrand.menuImage()
     private var subscriptions = Set<AnyCancellable>()
     private var lastPeerScan: TimeInterval?
     private var hadNetworkBaseline = false
@@ -88,10 +87,10 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
         let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         self.statusItem = statusItem
         guard let button = statusItem.button else { return }
-        button.image = brandImage
+        button.image = OpenNativeBrand.menuImage
         button.imagePosition = .imageLeading
         button.imageScaling = .scaleProportionallyDown
-        button.font = .monospacedDigitSystemFont(ofSize: 11, weight: .medium)
+        button.font = LabeledMenuTitle.font
         button.setAccessibilityLabel("OpenNative Monitor")
         button.target = self
         button.action = #selector(togglePopover)
@@ -542,9 +541,9 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
 
     private func updateStatusItem(_ state: MonitorState, selection: [StatusMetric], mode: StatusMode,
                                   lang: AppLanguage, colored: Bool) {
-        guard let button = statusItem?.button else { return }
+        guard let statusItem, let button = statusItem.button else { return }
         let items = mode.items(inOrder: selection)
-        let compact = mode == .standard || mode == .trend || mode == .sensors
+        let compact = mode == .standard || mode == .trend || mode == .sensors || mode == .labeled
         let readings = items.map { item in
             let value = state.isPaused ? "—" : item.menuValue(in: state, language: lang, compact: compact)
             return mode == .sensors ? item.symbol + " " + value.replacingOccurrences(of: " ", with: "") : value
@@ -562,6 +561,19 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
         } == true
         guard signature != statusSignature || refreshTrend else { return }
         statusSignature = signature
+
+        let brandImage = OpenNativeBrand.menuImage
+        let length = mode == .labeled
+            ? LabeledMenuTitle.statusLength(iconWidth: brandImage?.size.width ?? 0)
+            : NSStatusItem.variableLength
+        if statusItem.length != length { statusItem.length = length }
+
+        if mode == .labeled {
+            button.image = brandImage
+            let accent: ((StatusMetric) -> NSColor)? = colored ? { metric in Self.statusAccent(metric) } : nil
+            button.attributedTitle = LabeledMenuTitle.make(items: items, readings: readings, accent: accent)
+            return
+        }
 
         if mode == .trend {
             button.title = readings.first ?? "—"
@@ -593,7 +605,8 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
             if label.length > 0 && label.size().width + chunk.size().width > 212 { break }
             label.append(chunk)
         }
-        button.attributedTitle = label.length == 0 ? NSAttributedString(string: "PM", attributes: [.font: font]) : label
+        if label.length == 0 { button.image = brandImage }
+        button.attributedTitle = label
     }
 
     private static func statusAccent(_ item: StatusMetric) -> NSColor {

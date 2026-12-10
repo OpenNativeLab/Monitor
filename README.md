@@ -12,6 +12,8 @@ OpenNative Monitor is a native macOS system monitor prepared by OpenNativeLab fo
 
 [English](docs/images/menu-dashboard.png) · [简体中文](docs/images/menu-dashboard-zh-Hans.png) · [繁體中文](docs/images/menu-dashboard-zh-Hant.png) · [한국어](docs/images/menu-dashboard-ko.png) · [日本語](docs/images/menu-dashboard-ja.png)
 
+[Menu bar](docs/images/menu-bar.png) · [Mini Monitor](docs/images/mini-monitor.png) · [Settings](docs/images/settings.png) · [About](docs/images/about.png)
+
 ## Features
 
 - CPU and per-core utilization, GPU utilization, memory pressure and swap, storage and network activity.

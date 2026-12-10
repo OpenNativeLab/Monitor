@@ -15,7 +15,7 @@ flowchart LR
 
 ## 方式 A：从 DMG 安装
 
-1. 在仓库的 **Releases** 区域打开已获批准的版本，下载 **OpenNative-Monitor-1.7.0-arm64.dmg** 和 **SHA256SUMS.txt**。本地交付时，两份文件位于交付目录的 `dist`。
+1. 在仓库的 **Releases** 区域打开已获批准的版本，下载 **OpenNative-Monitor-1.7.0-arm64.dmg** 和 **SHA256SUMS.txt**。本地交付时，两份文件位于交付目录的 `dist/brand-consistency`。
 2. 打开「终端」核对文件。示例使用「下载」文件夹，文件在其他位置时，先进入对应目录。
 
    ```bash
@@ -32,6 +32,8 @@ flowchart LR
    ```
 
 5. 从已挂载的磁盘映像复制 **OpenNative Monitor.app** 到该文件夹。推出映像，从复制后的位置打开应用。若 macOS 阻止启动，请按本文末尾的官方单应用授权步骤处理。
+
+顶部菜单栏默认显示带括号的单色 N 和 CPU、GPU、RAM。展开后可看到与安装包一致的彩色图标。下图为应用离屏渲染，使用演示数据。已有的菜单栏偏好仍然有效。
 
 ![启动后点击菜单栏 N 图标可见的面板，图中数值为演示数据](images/menu-dashboard.png)
 

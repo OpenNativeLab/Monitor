@@ -73,7 +73,7 @@ struct DashboardView: View {
     private var sidebar: some View {
         VStack(alignment: .leading, spacing: 11) {
             HStack(spacing: 8) {
-                OpenNativeMark().foregroundStyle(palette.mint)
+                OpenNativeAppIcon(size: 29)
                 if preferences.sidebar == .expanded {
                     VStack(alignment: .leading, spacing: 1) {
                         Text("OpenNative Monitor").font(.system(size: 13, weight: .semibold))

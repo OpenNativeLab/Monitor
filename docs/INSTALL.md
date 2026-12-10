@@ -15,7 +15,7 @@ flowchart LR
 
 ## Option A. Installing from the DMG
 
-1. From the repository's **Releases** panel, open the approved release and download **OpenNative-Monitor-1.7.0-arm64.dmg** and **SHA256SUMS.txt**. For a local handoff, find both in the supplied `dist` folder.
+1. From the repository's **Releases** panel, open the approved release and download **OpenNative-Monitor-1.7.0-arm64.dmg** and **SHA256SUMS.txt**. For a local handoff, find both in the supplied `dist/brand-consistency` folder.
 2. Verify the files from Terminal. If you downloaded them elsewhere, open that directory first.
 
    ```bash
@@ -32,6 +32,8 @@ flowchart LR
    ```
 
 5. Copy **OpenNative Monitor.app** from the mounted image into that folder. Eject the image and open the copied app. Follow the per-app security steps below if macOS blocks it.
+
+The default menu bar shows the bracketed N with CPU, GPU and RAM. The expanded panel shows the same color icon as the installed app. The image below is an offscreen render of the app with sample data. Existing menu bar preferences still apply.
 
 ![The OpenNative Monitor menu bar panel after launch, with labeled example data](images/menu-dashboard.png)
 

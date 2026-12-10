@@ -31,11 +31,14 @@ For an artwork update, prepare a transparent square PNG of at least 1024 px firs
 
 ```bash
 icon_tool_dir="$(mktemp -d)"
-swiftc Source/Utilities/OpenNativeBrand.swift scripts/GenerateIcon.swift -o "$icon_tool_dir/generate-icon"
+swiftc -parse-as-library scripts/GenerateIcon.swift -o "$icon_tool_dir/generate-icon"
 "$icon_tool_dir/generate-icon" Source/Resources/Assets.xcassets/AppIcon.appiconset "/path/to/approved-transparent.png"
 ```
 
 Review the resulting artwork, regenerate the README icon preview and rebuild the app and DMG after replacing the source.
+
+
+Internal views load the compiled `AppIcon.icns` from the application bundle. The top menu bar uses a separate transparent template extracted from the N and brackets in the approved artwork. Its 1× and 2× renditions are bundled in the same asset catalog. The default CPU / GPU / RAM title reserves a stable width while readings refresh.
 
 ## Localization
 

@@ -1,3 +1,4 @@
+import AppKit
 import Combine
 import SwiftUI
 
@@ -45,6 +46,30 @@ enum MetricFormat {
         let hours = minutes / 60 % 24
         return days > 0 ? lang("\(days) 天 \(hours) 小时", "\(days) d \(hours) h") :
             lang("\(hours) 小时 \(minutes % 60) 分", "\(hours) h \(minutes % 60) m")
+    }
+}
+
+enum LabeledMenuTitle {
+    static let font = NSFont.monospacedDigitSystemFont(ofSize: 11, weight: .medium)
+
+    static func make(items: [StatusMetric], readings: [String],
+                     accent: ((StatusMetric) -> NSColor)? = nil) -> NSAttributedString {
+        let title = NSMutableAttributedString(string: "")
+        for (item, reading) in zip(items, readings) {
+            var attributes: [NSAttributedString.Key: Any] = [.font: font]
+            if let accent { attributes[.foregroundColor] = accent(item) }
+            let separator = title.length == 0 ? "" : "  "
+            let padding = String(repeating: "\u{2007}", count: max(0, 4 - reading.count))
+            title.append(NSAttributedString(string: separator + item.symbol + " " + padding + reading,
+                                            attributes: attributes))
+        }
+        return title
+    }
+
+    static func statusLength(iconWidth: CGFloat) -> CGFloat {
+        let widest = make(items: StatusMode.labeled.items(inOrder: []),
+                          readings: ["100%", "100%", "100%"])
+        return ceil(widest.size().width + iconWidth + 12)
     }
 }
 
@@ -128,9 +153,7 @@ struct MonitorPanel: View {
 
     private var header: some View {
         HStack(spacing: 11) {
-            OpenNativeMark().foregroundStyle(palette.mint)
-                .frame(width: 36, height: 36)
-                .background(palette.mint.opacity(0.14), in: RoundedRectangle(cornerRadius: 9))
+            OpenNativeAppIcon(size: 42)
             VStack(alignment: .leading, spacing: 3) {
                 Text("OpenNative Monitor").font(.system(size: 18, weight: .semibold))
                 Text([device.model, device.chip, MetricFormat.memory(device.memory, language: lang)].compactMap { $0 }.joined(separator: " · "))

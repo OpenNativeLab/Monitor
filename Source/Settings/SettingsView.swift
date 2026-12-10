@@ -36,7 +36,10 @@ struct SettingsPage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ArchiveTitle(lang("设置", "Settings"))
+            HStack(spacing: 9) {
+                OpenNativeAppIcon(size: 34)
+                ArchiveTitle(lang("设置", "Settings"))
+            }
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: 16) {
                     categoryList.frame(width: 158)
@@ -66,7 +69,7 @@ struct SettingsPage: View {
         VStack(spacing: 3) {
             ForEach(SettingsCategory.allCases) { value in
                 Button { category = value } label: {
-                    Text(value.title(lang)).lineLimit(1)
+                    Text(value.title(lang)).lineLimit(2)
                         .font(.system(size: 12, weight: category == value ? .semibold : .regular))
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(8)

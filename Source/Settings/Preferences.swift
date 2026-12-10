@@ -282,7 +282,7 @@ final class Preferences: ObservableObject {
         menuRange = MenuTrendRange(rawValue: defaults.integer(forKey: "menuTrendRange")) ?? .minute
         menuRanking = defaults.string(forKey: "menuRanking").flatMap(MenuRankingResource.init(rawValue:)) ?? .cpu
         statusMode = defaults.string(forKey: "statusMode").flatMap(StatusMode.init(rawValue:))
-            ?? (stored == nil ? .standard : .custom)
+            ?? (stored == nil ? .labeled : .custom)
         language = defaults.string(forKey: "language").flatMap(AppLanguage.init(rawValue:)) ?? .system
         let savedRetention = defaults.integer(forKey: "historyRetention")
         retention = [1, 7, 30].contains(savedRetention) ? savedRetention : 7
@@ -329,7 +329,7 @@ final class Preferences: ObservableObject {
     }
 
     func resetMenuAppearance() {
-        statusMode = .standard
+        statusMode = .labeled
         statusOrder = [.cpu, .memory]
         colorStatus = false
         menuSize = .standard
