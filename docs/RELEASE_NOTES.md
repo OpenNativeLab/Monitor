@@ -8,4 +8,6 @@ The archive is for Apple Silicon (arm64) and targets macOS 13 or newer. The orig
 
 The app is signed locally with an ad hoc identity. It has no Developer ID signature or Apple notarization. For downloaded copies, Gatekeeper may block launch. Building the source locally is an alternative. Sensor support varies by Apple Silicon model and macOS version. The version and SHA-256 should match the accompanying manifest.
 
-OpenNativeLab prepares this release for the Monitor repository. Copyright authorization and public publishing approval are pending.
+Copyright © 2026 ParkBuilds. The original code, build scripts, tests and documentation are licensed under MIT. Official brand artwork and its derivatives use a separate brand assets license. Third-party materials retain their applicable terms. Keep the accompanying `LICENSE`, `BRAND_ASSETS_LICENSE.md` and `THIRD_PARTY_NOTICES.md` with this distribution.
+
+OpenNativeLab is preparing this release for the Monitor repository. Upload and public release require separate owner approval.

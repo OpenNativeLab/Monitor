@@ -52,4 +52,6 @@ Use the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md) or the [feat
 
 ## Release status
 
-OpenNative Monitor v1.7.0 (Build 8) is prepared for `OpenNativeLab/Monitor`. The [MIT draft](LICENSE) awaits copyright authorization and public release approval. See the [third-party notices](THIRD_PARTY_NOTICES.md).
+OpenNative Monitor v1.7.0 (Build 8) is prepared for `OpenNativeLab/Monitor`. Upload and public release require separate owner approval.
+
+The original source code, build scripts, tests and documentation are licensed under [MIT](LICENSE). Copyright © 2026 ParkBuilds. The official icon and its derivatives have a separate [brand assets license](BRAND_ASSETS_LICENSE.md). [Third-party notices](THIRD_PARTY_NOTICES.md) describe the applicable upstream terms.

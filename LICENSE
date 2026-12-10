@@ -1,10 +1,12 @@
-CANDIDATE ONLY — Pending project owner approval.
-This draft is provided for review. It does not grant a license to the original
-project material. The third-party terms are recorded in THIRD_PARTY_NOTICES.md.
-
 MIT License
 
-Copyright (c) [first publication year] [legal copyright holder(s)]
+Copyright (c) 2026 ParkBuilds
+
+Scope: This license covers the project's original source code, build scripts,
+test code, and documentation. Official OpenNative brand artwork and its
+derivatives, including artwork reproduced in the documentation, are governed
+by BRAND_ASSETS_LICENSE.md. Third-party material remains governed by its
+respective licenses. See THIRD_PARTY_NOTICES.md for attribution.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

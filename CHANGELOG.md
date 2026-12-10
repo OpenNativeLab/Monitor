@@ -10,3 +10,4 @@
 - Kept the existing preferences, historical database and capture lease identity for upgrades.
 - Added local ARM64 Release build, installation and rollback procedures.
 - Preserved the v1.7 menu dashboard, full dashboard, Mini Monitor, sampling, diagnostics and storage behavior.
+- Recorded ParkBuilds's MIT license for original code, build scripts, tests and documentation, and the separate license for official brand artwork.

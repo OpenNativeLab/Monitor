@@ -52,4 +52,6 @@ CPU 温度是有效探头的平均值，对应的逻辑核心未知。CPU 频率
 
 ## 发布状态
 
-OpenNative Monitor v1.7.0（Build 8）计划发布至 `OpenNativeLab/Monitor`。[MIT 候选条款](LICENSE)待项目所有者确认版权授权和公开范围。[第三方声明](THIRD_PARTY_NOTICES.md)随应用保留。
+OpenNative Monitor v1.7.0（Build 8）计划发布至 `OpenNativeLab/Monitor`。上传及公开发布须由 Owner 另行批准。
+
+原创代码、构建脚本、测试与文档采用 [MIT 许可证](LICENSE)。版权所有 © 2026 ParkBuilds。正式图标及其衍生素材适用独立的[品牌资源授权](BRAND_ASSETS_LICENSE.md#opennative-品牌资源授权)。第三方材料适用[各自的许可证及版权声明](THIRD_PARTY_NOTICES.md)。
