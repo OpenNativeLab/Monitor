@@ -57,12 +57,16 @@ fi
 
 stage="$(mktemp -d "$destination/.CoreTelemetry-install.XXXXXXXX")"
 backup=''
-rollback() {
+cleanup() {
+    local result=$?
     if [[ -n "$backup" && -d "$backup/CoreTelemetry.app" && ! -e "$target" && ! -L "$target" ]]; then
-        /bin/mv -n -- "$backup/CoreTelemetry.app" "$destination/"
+        /bin/mv -n -- "$backup/CoreTelemetry.app" "$destination/" ||
+            printf 'Previous bundle remains at %s\n' "$backup/CoreTelemetry.app" >&2
     fi
+    /bin/rm -rf -- "$stage"
+    return "$result"
 }
-trap rollback EXIT
+trap cleanup EXIT
 
 /usr/bin/ditto "$app" "$stage/CoreTelemetry.app"
 /usr/bin/codesign --verify --deep --strict "$stage/CoreTelemetry.app"

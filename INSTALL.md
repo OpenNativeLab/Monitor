@@ -2,7 +2,7 @@
 
 [简体中文](INSTALL_CN.md)
 
-Use an Apple Silicon Mac running macOS 13 or newer. For source builds, install full Xcode and complete its first launch. The release candidate was verified with Xcode 27.2 on macOS 27.2.1.
+Use an Apple Silicon Mac running macOS 13 or newer. For source builds, install full Xcode and complete its first launch. The terminal installer and Xcode build require no project account or subscription. The release candidate was verified with Xcode 27.2 on macOS 27.2.1.
 
 ## 1. DMG
 

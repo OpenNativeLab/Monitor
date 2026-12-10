@@ -4,7 +4,7 @@
 
 [简体中文](README_CN.md) · [Installation](INSTALL.md) · [Privacy](PRIVACY.md) · [Release notes](docs/RELEASE_NOTES.md)
 
-CoreTelemetry is a native, local macOS system monitor. Open its menu bar item for live metrics, use the full dashboard to review historical data and diagnostics, or keep the Mini Monitor on screen. All three views share one sampler.
+CoreTelemetry is a native macOS system monitor prepared by OpenNativeLab for open-source release. It is free, runs locally, and has no ads or subscription. Open its menu bar item for live metrics, use the full dashboard to review historical data and diagnostics, or keep the Mini Monitor on screen. All three views share one sampler.
 
 ![CoreTelemetry menu bar dashboard with synthetic demo data](docs/images/menu-dashboard.png)
 

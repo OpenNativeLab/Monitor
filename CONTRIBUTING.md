@@ -1,6 +1,6 @@
 # Contributing
 
-This repository contains a frozen local release candidate. The owner is reviewing the name, license and release scope before accepting external contributions.
+OpenNativeLab is preparing this frozen candidate for open-source release. The owner is reviewing the public software name, license and release scope before accepting external contributions.
 
 For a future change, keep the description scoped to one problem, identify the affected app and macOS versions, and include the smallest reproducible example. Run the shared CoreTelemetry test scheme and describe the verification. Note when testing used synthetic data or when hardware verification is pending. If you touch a sensor, document the underlying source, units, valid hardware, availability states and fallback.
 

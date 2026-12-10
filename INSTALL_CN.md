@@ -2,7 +2,7 @@
 
 [English](INSTALL.md)
 
-需要 Apple Silicon 和 macOS 13 或更新版本。源码编译需安装完整 Xcode 并完成首次启动设置。本轮验证环境为 macOS 27.2.1 和 Xcode 27.2。
+需要 Apple Silicon 和 macOS 13 或更新版本。源码编译需安装完整 Xcode 并完成首次启动设置。本地编译与安装无需项目账号或订阅。本轮验证环境为 macOS 27.2.1 和 Xcode 27.2。
 
 ## 1. DMG
 

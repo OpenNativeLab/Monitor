@@ -4,7 +4,7 @@
 
 [English](README.md) · [安装](INSTALL_CN.md) · [隐私](PRIVACY.md) · [发布说明](docs/RELEASE_NOTES_CN.md)
 
-CoreTelemetry 是一款本地运行的 macOS 系统监控应用。通过菜单栏查看实时读数，通过完整看板查看历史和诊断，也可以单独打开迷你监控。三个界面共用同一采集服务。
+CoreTelemetry 是 OpenNativeLab 准备开源发布的 macOS 系统监控应用。软件免费，在本机运行，无广告或订阅。通过菜单栏查看实时读数，通过完整看板查看历史和诊断，也可以单独打开迷你监控。三个界面共用同一采集服务。
 
 ![CoreTelemetry 菜单栏看板，演示数据](docs/images/menu-dashboard.png)
 
