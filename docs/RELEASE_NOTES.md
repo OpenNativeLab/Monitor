@@ -1,0 +1,9 @@
+# CoreTelemetry v1.7.0 (Build 8)
+
+Local release candidate based on the frozen v1.7 Build 8 monitor. This build updates the product name, icon, project layout and distribution. It carries forward the menu bar dashboard, full dashboard, Mini Monitor, local diagnostic rules, application analysis, history and reports.
+
+The archive is for Apple Silicon (arm64) and targets macOS 13 or newer. The original preferences domain and SQLite path remain in use. Quit any earlier copy before opening this candidate. [Installation and rollback](../INSTALL.md).
+
+The app is signed locally with an ad hoc identity. It has no Developer ID signature or Apple notarization. For downloaded copies, Gatekeeper may block launch. Building the source locally is an alternative. Sensor support varies by Apple Silicon model and macOS version. The version and SHA-256 should match the accompanying manifest.
+
+The product name, original-work license and publishing scope are pending owner approval.

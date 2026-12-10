@@ -1,0 +1,15 @@
+# Optional. The repository owner can copy this to .github/workflows/build.yml
+# after reviewing runner availability and the account's Actions usage limits.
+name: Apple Silicon build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build arm64 release
+        run: ./scripts/build.sh
