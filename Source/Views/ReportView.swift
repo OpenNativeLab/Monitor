@@ -136,7 +136,7 @@ struct ReportPage: View {
         guard let summary else { return }
         let panel = NSSavePanel()
         panel.allowedContentTypes = csv ? [.commaSeparatedText] : [.plainText]
-        panel.nameFieldStringValue = "CoreTelemetry report.\(csv ? "csv" : "txt")"
+        panel.nameFieldStringValue = "OpenNative Monitor report.\(csv ? "csv" : "txt")"
         panel.title = csv ? lang("导出 CSV 报告", "Export CSV report") : lang("导出文本报告", "Export text report")
         panel.begin { response in
             guard response == .OK, let url = panel.url else { return }

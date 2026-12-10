@@ -35,7 +35,7 @@ final class HistoryViewModel: ObservableObject {
     func export(_ range: HistoryRange, _ lang: AppLanguage) {
         let save = NSSavePanel()
         save.allowedContentTypes = [.commaSeparatedText]
-        save.nameFieldStringValue = "CoreTelemetry \(Date().formatted(.iso8601.year().month().day())).csv"
+        save.nameFieldStringValue = "OpenNative Monitor \(Date().formatted(.iso8601.year().month().day())).csv"
         save.title = lang("导出历史数据", "Export monitoring history")
         save.begin { [weak self] response in
             guard response == .OK, let url = save.url, let self else { return }

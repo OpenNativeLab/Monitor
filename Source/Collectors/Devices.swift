@@ -247,7 +247,7 @@ struct NetworkConnection: Equatable, Sendable {
     }
 
     static func read() -> Self? {
-        guard let store = SCDynamicStoreCreate(kCFAllocatorDefault, "CoreTelemetry interface state" as CFString, nil, nil) else {
+        guard let store = SCDynamicStoreCreate(kCFAllocatorDefault, "OpenNative Monitor interface state" as CFString, nil, nil) else {
             return nil
         }
         func dictionary(_ key: String) -> [String: Any] {

@@ -104,7 +104,7 @@ struct HistoryManagementPage: View {
 
     private func chooseExport(backup: Bool) {
         let panel = NSSavePanel()
-        panel.nameFieldStringValue = backup ? "CoreTelemetry Backup.sqlite3" : "CoreTelemetry History.csv"
+        panel.nameFieldStringValue = backup ? "OpenNative Monitor Backup.sqlite3" : "OpenNative Monitor History.csv"
         panel.allowedContentTypes = backup ? [UTType(filenameExtension: "sqlite3") ?? .data] : [.commaSeparatedText]
         let dates = (from, through)
         panel.begin { response in

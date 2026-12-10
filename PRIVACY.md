@@ -1,6 +1,6 @@
 # Privacy
 
-CoreTelemetry processes monitoring data locally. It has no ads, subscriptions, analytics or crash reporting service, remote update service, or account requirement. Building uses the installed Xcode SDK and does not resolve external packages.
+OpenNative Monitor processes monitoring data locally. It has no ads, subscriptions, analytics or crash reporting service, remote update service, or account requirement. Building uses the installed Xcode SDK and does not resolve external packages.
 
 The database can include time-stamped system metrics, diagnostics, application and process names, resource usage, observed application activity and attached device names. Some application identities include executable or bundle paths. Local interface names and addresses may appear in the interface and system activity. No device serial numbers are needed for the device views. Disk analysis reads filesystem metadata only for a directory you select.
 

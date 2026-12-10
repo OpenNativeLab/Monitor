@@ -92,6 +92,27 @@ final class FinalizationTests: XCTestCase {
         XCTAssertTrue(results.files.isEmpty)
     }
 
+    func testFirstLaunchRetentionCreatesEmptyLocalHistory() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let url = directory.appendingPathComponent("com.parkmonitor.app/history.sqlite3")
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        let store = HistoryStore(url: url)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: url.path))
+        let lease = try CaptureLease(database: url)
+        store.updateRetention(7)
+        store.finish()
+        XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
+
+        let inventory = try await store.inventory()
+        XCTAssertEqual(inventory.samples, 0)
+        XCTAssertEqual(inventory.processMinutes, 0)
+        XCTAssertEqual(inventory.events, 0)
+        XCTAssertEqual(inventory.powerSamples, 0)
+        XCTAssertNil(inventory.first)
+        withExtendedLifetime(lease) {}
+    }
+
     func testCaptureLeaseRefusesSecondInstanceAndLeavesDatabaseUnchanged() throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: folder) }

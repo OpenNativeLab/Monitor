@@ -1,12 +1,12 @@
-# CoreTelemetry
+# OpenNative Monitor
 
-<img src="docs/images/icon.png" width="72" alt="CoreTelemetry">
+<img src="docs/images/icon.png" width="72" alt="OpenNative Monitor">
 
 [简体中文](README_CN.md) · [Installation](INSTALL.md) · [Privacy](PRIVACY.md) · [Release notes](docs/RELEASE_NOTES.md)
 
-CoreTelemetry is a native macOS system monitor prepared by OpenNativeLab for open-source release. It is free, runs locally, and has no ads or subscription. Open its menu bar item for live metrics, use the full dashboard to review historical data and diagnostics, or keep the Mini Monitor on screen. All three views share one sampler.
+OpenNative Monitor is a native macOS system monitor prepared by OpenNativeLab for open-source release. It is free, runs locally, and has no ads or subscription. Open its menu bar item for live metrics, use the full dashboard to review historical data and diagnostics, or keep the Mini Monitor on screen. All three views share one sampler.
 
-![CoreTelemetry menu bar dashboard with synthetic demo data](docs/images/menu-dashboard.png)
+![OpenNative Monitor menu bar dashboard with synthetic demo data](docs/images/menu-dashboard.png)
 
 *The documentation screenshots are offscreen renders of the app views with synthetic data. Live monitoring uses data read on your Mac.*
 
@@ -44,4 +44,4 @@ Monitoring and storage stay on your Mac. No analytics upload or external service
 
 ## Release status
 
-CoreTelemetry and the MIT license are proposed for v1.7.0 (Build 8). The [candidate license](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md), and public distribution scope await review by the project owner.
+OpenNative Monitor v1.7.0 (Build 8) is prepared for [OpenNativeLab/Monitor](https://github.com/OpenNativeLab/Monitor). The [MIT draft](LICENSE) awaits copyright authorization and public release approval. See the [third-party notices](THIRD_PARTY_NOTICES.md).

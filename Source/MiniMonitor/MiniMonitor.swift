@@ -38,7 +38,7 @@ struct MiniMonitorContent: View {
             HStack {
                 HStack(spacing: 5) {
                     if state.isPaused { Image(systemName: "pause.circle.fill") }
-                    else { TelemetryMark() }
+                    else { OpenNativeMark() }
                     Text(state.isPaused ? lang("已暂停", "Paused") : lang("实时监控", "Live"))
                 }
                 .font(.caption.weight(.semibold)).foregroundStyle(palette.mint)

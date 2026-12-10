@@ -135,7 +135,7 @@ final class AlertDelivery: NSObject, ObservableObject, UNUserNotificationCenterD
         let events = evaluator.evaluate(configuration: config, values: sample.values, time: time,
                                         maxGap: max(2.5, Double(cadence) * 2.25))
         for event in events {
-            let title = language("CoreTelemetry 异常提醒", "CoreTelemetry alert")
+            let title = language("OpenNative Monitor 异常提醒", "OpenNative Monitor alert")
             let body = "\(event.kind.metric.title(language)) · \(event.kind.metric.display(event.value, language))"
             deliver(title: title, body: body)
         }
@@ -146,7 +146,7 @@ final class AlertDelivery: NSObject, ObservableObject, UNUserNotificationCenterD
         let events = diagnosticNotices.accept(readings.compactMap(\.evidence), rules: rules,
                                               enabled: enabled && allowsNotifications, time: ProcessInfo.processInfo.systemUptime)
         for event in events {
-            let title = language("CoreTelemetry 诊断提醒", "CoreTelemetry diagnostic alert")
+            let title = language("OpenNative Monitor 诊断提醒", "OpenNative Monitor diagnostic alert")
             let body = event.kind.title(language) + " · " + event.kind.format(event.triggerValue, language)
                 + (event.application.map { " · " + $0 } ?? "")
             deliver(title: title, body: body)
@@ -158,7 +158,7 @@ final class AlertDelivery: NSObject, ObservableObject, UNUserNotificationCenterD
             error = language("请先在系统提示中授权通知。", "Allow notifications in the system prompt first.")
             return
         }
-        deliver(title: "CoreTelemetry", body: language("这是一条本地测试通知。", "This is a local test notification."))
+        deliver(title: "OpenNative Monitor", body: language("这是一条本地测试通知。", "This is a local test notification."))
     }
 
     private var allowsNotifications: Bool {

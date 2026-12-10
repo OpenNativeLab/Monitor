@@ -54,3 +54,4 @@ Private/
 *.db3-*
 *.cer
 secrets/
+/AppIcon-source.png

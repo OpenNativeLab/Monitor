@@ -20,13 +20,13 @@
 
 		A1000000000000000000000B = {isa = PBXBuildFile; fileRef = A20000000000000000000008; };
 
-		A20000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Application/CoreTelemetryApp.swift"; sourceTree = "<group>"; };
+		A20000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Application/OpenNativeMonitorApp.swift"; sourceTree = "<group>"; };
 		A20000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MenuBar/MonitorPanel.swift"; sourceTree = "<group>"; };
 		A20000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Collectors/Monitor.swift"; sourceTree = "<group>"; };
 		A20000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Collectors/SystemMetrics.swift"; sourceTree = "<group>"; };
 		A20000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorTests.swift; sourceTree = "<group>"; };
-		A20000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "CoreTelemetry.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		A20000000000000000000007 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CoreTelemetryTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "OpenNative Monitor.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000007 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OpenNativeMonitorTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 
 		A20000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Collectors/DetailMetrics.swift"; sourceTree = "<group>"; };
 
@@ -107,9 +107,9 @@
 		A10000000000000000000032 = {isa = PBXBuildFile; fileRef = A20000000000000000000032; };
 		A20000000000000000000033 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/HistoryManagementView.swift"; sourceTree = "<group>"; };
 		A10000000000000000000033 = {isa = PBXBuildFile; fileRef = A20000000000000000000033; };
-		A20000000000000000000034 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Utilities/TelemetryBrand.swift"; sourceTree = "<group>"; };
+		A20000000000000000000034 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Utilities/OpenNativeBrand.swift"; sourceTree = "<group>"; };
 		A10000000000000000000034 = {isa = PBXBuildFile; fileRef = A20000000000000000000034; };
-		A20000000000000000000035 = {isa = PBXFileReference; lastKnownFileType = image.icns; path = "Resources/CoreTelemetry.icns"; sourceTree = "<group>"; };
+		A20000000000000000000035 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Resources/Assets.xcassets"; sourceTree = "<group>"; };
 		A10000000000000000000035 = {isa = PBXBuildFile; fileRef = A20000000000000000000035; };
 		A20000000000000000000036 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResourceIntelligenceTests.swift; sourceTree = "<group>"; };
 		A10000000000000000000079 = {isa = PBXBuildFile; fileRef = A20000000000000000000036; };
@@ -157,8 +157,8 @@
 			buildPhases = (A40000000000000000000001, A40000000000000000000002, A40000000000000000000003);
 			buildRules = ();
 			dependencies = ();
-			name = "CoreTelemetry";
-			productName = "CoreTelemetry";
+			name = "OpenNative Monitor";
+			productName = "OpenNative Monitor";
 			productReference = A20000000000000000000006;
 			productType = "com.apple.product-type.application";
 		};
@@ -168,8 +168,8 @@
 			buildPhases = (A40000000000000000000004, A40000000000000000000005);
 			buildRules = ();
 			dependencies = ();
-			name = CoreTelemetryTests;
-			productName = CoreTelemetryTests;
+			name = OpenNativeMonitorTests;
+			productName = OpenNativeMonitorTests;
 			productReference = A20000000000000000000007;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
@@ -232,6 +232,7 @@
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_FILE = "Source/Resources/Info.plist";
 				MARKETING_VERSION = 1.7.0;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				PRODUCT_BUNDLE_IDENTIFIER = com.parkmonitor.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
@@ -250,6 +251,7 @@
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_FILE = "Source/Resources/Info.plist";
 				MARKETING_VERSION = 1.7.0;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				PRODUCT_BUNDLE_IDENTIFIER = com.parkmonitor.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};

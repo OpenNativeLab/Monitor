@@ -367,7 +367,8 @@ struct AboutPage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             ArchiveTitle(lang("关于软件", "About"))
-            ArchivePanel("CoreTelemetry") {
+            ArchivePanel("OpenNative Monitor") {
+                MetricRow(lang("开发者", "Developer"), "OpenNativeLab")
                 MetricRow(lang("版本", "Version"), Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
                 MetricRow(lang("构建号", "Build number"), Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String)
                 path(lang("当前应用路径", "Running app path"), Bundle.main.bundleURL.path)

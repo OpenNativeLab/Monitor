@@ -73,10 +73,10 @@ struct DashboardView: View {
     private var sidebar: some View {
         VStack(alignment: .leading, spacing: 11) {
             HStack(spacing: 8) {
-                TelemetryMark().foregroundStyle(palette.mint)
+                OpenNativeMark().foregroundStyle(palette.mint)
                 if preferences.sidebar == .expanded {
                     VStack(alignment: .leading, spacing: 1) {
-                        Text("CoreTelemetry").font(.system(size: 13, weight: .semibold))
+                        Text("OpenNative Monitor").font(.system(size: 13, weight: .semibold))
                         if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
                             Text("v" + version).font(.caption2.monospaced()).foregroundStyle(.secondary)
                         }

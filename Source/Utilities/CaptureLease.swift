@@ -50,14 +50,15 @@ struct RunningMonitorCopy {
             }
             guard length > 0 else { continue }
             let path = String(cString: bytes)
-            // Both product names use the same storage and must be detected before capture starts.
+            // Match the stable bundle identifier and the declared binary, including older product names.
             let executable = URL(fileURLWithPath: path)
             let executableFolder = executable.deletingLastPathComponent()
             let contents = executableFolder.deletingLastPathComponent()
             guard executableFolder.lastPathComponent == "MacOS", contents.lastPathComponent == "Contents",
-                  ["CoreTelemetry", "Park Monitor"].contains(executable.lastPathComponent) else { continue }
-            let root = contents.deletingLastPathComponent()
-            guard let bundle = Bundle(url: root), bundle.bundleIdentifier == identifier else { continue }
+                  contents.deletingLastPathComponent().pathExtension.lowercased() == "app",
+                  let bundle = Bundle(url: contents.deletingLastPathComponent()),
+                  bundle.bundleIdentifier == identifier,
+                  bundle.executableURL?.resolvingSymlinksInPath() == executable.resolvingSymlinksInPath() else { continue }
             found.append(Self(pid: pid, bundle: bundle))
         }
         return found

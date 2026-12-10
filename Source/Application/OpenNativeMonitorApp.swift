@@ -3,7 +3,7 @@ import Combine
 import SwiftUI
 
 @main
-enum CoreTelemetryApp {
+enum OpenNativeMonitorApp {
     @MainActor
     static func main() {
         let bundle = Bundle.main
@@ -13,7 +13,7 @@ enum CoreTelemetryApp {
         }
         if CommandLine.arguments.contains("--running-version") {
             let running = otherInstances()
-            if running.isEmpty { print("No running CoreTelemetry instance visible.") }
+            if running.isEmpty { print("No running OpenNative Monitor instance visible.") }
             for item in running {
                 print("\(item.pid) \(version(item.bundle)) \(item.bundle.bundlePath)")
             }
@@ -44,7 +44,7 @@ enum CoreTelemetryApp {
         let release = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
         let build = bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
         let name = bundle.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
-            ?? bundle.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "CoreTelemetry"
+            ?? bundle.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "OpenNative Monitor"
         return "\(name) \(release) (Build \(build))"
     }
 }
@@ -67,7 +67,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
     private var statusSignature = ""
     private var trendTime: TimeInterval?
     private var statusItem: NSStatusItem?
-    private lazy var brandImage = TelemetryBrand.menuImage()
+    private lazy var brandImage = OpenNativeBrand.menuImage()
     private var subscriptions = Set<AnyCancellable>()
     private var lastPeerScan: TimeInterval?
     private var hadNetworkBaseline = false
@@ -92,7 +92,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
         button.imagePosition = .imageLeading
         button.imageScaling = .scaleProportionallyDown
         button.font = .monospacedDigitSystemFont(ofSize: 11, weight: .medium)
-        button.setAccessibilityLabel("CoreTelemetry")
+        button.setAccessibilityLabel("OpenNative Monitor")
         button.target = self
         button.action = #selector(togglePopover)
         popover.behavior = .transient
@@ -107,7 +107,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
         preferences.$language.removeDuplicates()
             .sink { [weak self] language in
                 self?.updateAppMenu(language)
-                self?.miniWindow?.title = language("CoreTelemetry 迷你监控", "CoreTelemetry Mini")
+                self?.miniWindow?.title = language("OpenNative Monitor 迷你监控", "OpenNative Monitor Mini")
             }
             .store(in: &subscriptions)
         preferences.$section.removeDuplicates()
@@ -195,7 +195,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
         do {
             captureLease = try CaptureLease(database: history.url)
         } catch {
-            if let other = CoreTelemetryApp.otherInstances().first {
+            if let other = OpenNativeMonitorApp.otherInstances().first {
                 refuseCapture(other)
             } else {
                 showCaptureAlert(title: lang("未能启动采集", "Could not start monitoring"),
@@ -204,9 +204,9 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
             }
             return false
         }
-        let current = CoreTelemetryApp.version(Bundle.main)
-        if let legacy = CoreTelemetryApp.otherInstances().first(where: {
-            CoreTelemetryApp.version($0.bundle) != current
+        let current = OpenNativeMonitorApp.version(Bundle.main)
+        if let legacy = OpenNativeMonitorApp.otherInstances().first(where: {
+            OpenNativeMonitorApp.version($0.bundle) != current
         }) {
             captureLease = nil
             refuseCapture(legacy)
@@ -217,8 +217,8 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
 
     private func refuseCapture(_ other: RunningMonitorCopy) {
         let lang = preferences.language
-        let version = CoreTelemetryApp.version(other.bundle)
-        showCaptureAlert(title: lang("CoreTelemetry 已在运行", "CoreTelemetry is already running"),
+        let version = OpenNativeMonitorApp.version(other.bundle)
+        showCaptureAlert(title: lang("OpenNative Monitor 已在运行", "OpenNative Monitor is already running"),
                          details: version + "\n" + other.bundle.bundlePath + "\n" +
                             lang("退出这个版本后再启动另一版本。", "Quit this version before starting another version."))
     }
@@ -274,8 +274,8 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
         if let other = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
            other.bundleIdentifier == Bundle.main.bundleIdentifier,
            other.processIdentifier != ProcessInfo.processInfo.processIdentifier,
-           other.bundleURL.flatMap(Bundle.init(url:)).map(CoreTelemetryApp.version) !=
-              CoreTelemetryApp.version(Bundle.main) {
+           other.bundleURL.flatMap(Bundle.init(url:)).map(OpenNativeMonitorApp.version) !=
+              OpenNativeMonitorApp.version(Bundle.main) {
             // An older executable may not take the cooperative lock. Yield when another release appears.
             monitor.pause()
             NSApp.terminate(nil)
@@ -315,10 +315,10 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
         appMenu.addItem(withTitle: lang("打开完整看板", "Open dashboard"), action: #selector(showDashboard), keyEquivalent: "1").target = self
         appMenu.addItem(withTitle: lang("打开迷你监控", "Open mini monitor"), action: #selector(showMini), keyEquivalent: "2").target = self
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: lang("关于 CoreTelemetry", "About CoreTelemetry"), action: #selector(showAbout), keyEquivalent: "").target = self
+        appMenu.addItem(withTitle: lang("关于 OpenNative Monitor", "About OpenNative Monitor"), action: #selector(showAbout), keyEquivalent: "").target = self
         appMenu.addItem(withTitle: lang("设置…", "Settings…"), action: #selector(showSettings), keyEquivalent: ",").target = self
         appMenu.addItem(withTitle: lang("关闭窗口", "Close Window"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
-        appMenu.addItem(withTitle: lang("退出 CoreTelemetry", "Quit CoreTelemetry"),
+        appMenu.addItem(withTitle: lang("退出 OpenNative Monitor", "Quit OpenNative Monitor"),
                         action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
     }
 
@@ -375,7 +375,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
             panel = NSPanel(contentRect: NSRect(origin: .zero, size: size),
                             styleMask: [.titled, .closable, .miniaturizable, .resizable, .utilityWindow],
                             backing: .buffered, defer: false)
-            panel.title = preferences.language("CoreTelemetry 迷你监控", "CoreTelemetry Mini")
+            panel.title = preferences.language("OpenNative Monitor 迷你监控", "OpenNative Monitor Mini")
             panel.isReleasedWhenClosed = false
             panel.isFloatingPanel = false
             panel.hidesOnDeactivate = false
@@ -446,7 +446,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDeleg
             window = NSWindow(contentRect: NSRect(origin: .zero, size: size),
                               styleMask: [.titled, .closable, .miniaturizable, .resizable],
                               backing: .buffered, defer: false)
-            window.title = "CoreTelemetry"
+            window.title = "OpenNative Monitor"
             window.contentMinSize = NSSize(width: 570, height: 380)
             window.isReleasedWhenClosed = false
             window.delegate = self

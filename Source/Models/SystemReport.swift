@@ -71,7 +71,7 @@ struct SystemReport: Sendable {
     func text(_ lang: AppLanguage) -> String {
         func count(_ samples: Int) -> String { lang("\(samples) 个有效样本", "\(samples) valid samples") }
         var lines = [
-            lang("CoreTelemetry 系统运行报告", "CoreTelemetry system report"),
+            lang("OpenNative Monitor 系统运行报告", "OpenNative Monitor system report"),
             "\(lang.date(interval.start)) – \(lang.date(interval.end))",
             lang("总体样本覆盖率", "Overall sample coverage") + "  " + coverage.formatted(.percent.precision(.fractionLength(1))),
             lang("缺失时间", "Missing time") + "  " + formatDuration(missing) + "  (\(gaps))",

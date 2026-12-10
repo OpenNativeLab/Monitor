@@ -1,12 +1,12 @@
-# CoreTelemetry
+# OpenNative Monitor
 
-<img src="docs/images/icon.png" width="72" alt="CoreTelemetry">
+<img src="docs/images/icon.png" width="72" alt="OpenNative Monitor">
 
 [English](README.md) · [安装](INSTALL_CN.md) · [隐私](PRIVACY.md) · [发布说明](docs/RELEASE_NOTES_CN.md)
 
-CoreTelemetry 是 OpenNativeLab 准备开源发布的 macOS 系统监控应用。软件免费，在本机运行，无广告或订阅。通过菜单栏查看实时读数，通过完整看板查看历史和诊断，也可以单独打开迷你监控。三个界面共用同一采集服务。
+OpenNative Monitor 是 OpenNativeLab 准备开源发布的 macOS 系统监控应用。软件免费，在本机运行，无广告或订阅。通过菜单栏查看实时读数，通过完整看板查看历史和诊断，也可以单独打开迷你监控。三个界面共用同一采集服务。
 
-![CoreTelemetry 菜单栏看板，演示数据](docs/images/menu-dashboard.png)
+![OpenNative Monitor 菜单栏看板，演示数据](docs/images/menu-dashboard.png)
 
 截图由应用视图离屏渲染，使用合成演示数据。实际运行时读取本机指标。
 
@@ -42,4 +42,4 @@ CPU 温度是有效探头的平均值，对应的逻辑核心未知。CPU 频率
 
 ## 发布状态
 
-CoreTelemetry 为 v1.7.0（Build 8）的候选名称，[MIT 许可证](LICENSE)为候选版本。待项目所有者确认名称、权利人、[第三方声明](THIRD_PARTY_NOTICES.md)及公开范围。
+OpenNative Monitor v1.7.0（Build 8）计划发布至 [OpenNativeLab/Monitor](https://github.com/OpenNativeLab/Monitor)。[MIT 候选条款](LICENSE)待项目所有者确认版权授权和公开范围。[第三方声明](THIRD_PARTY_NOTICES.md)随应用保留。

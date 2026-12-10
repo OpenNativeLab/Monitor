@@ -132,11 +132,11 @@ struct MonitorPanel: View {
 
     private var header: some View {
         HStack(spacing: 11) {
-            TelemetryMark().foregroundStyle(palette.mint)
+            OpenNativeMark().foregroundStyle(palette.mint)
                 .frame(width: 36, height: 36)
                 .background(palette.mint.opacity(0.14), in: RoundedRectangle(cornerRadius: 9))
             VStack(alignment: .leading, spacing: 3) {
-                Text("CoreTelemetry").font(.system(size: 18, weight: .semibold))
+                Text("OpenNative Monitor").font(.system(size: 18, weight: .semibold))
                 Text([device.model, device.chip, MetricFormat.memory(device.memory)].compactMap { $0 }.joined(separator: " · "))
                     .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                     .lineLimit(size.width < 450 ? 2 : 1)

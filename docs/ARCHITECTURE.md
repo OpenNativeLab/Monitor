@@ -1,6 +1,6 @@
 # Source structure
 
-Open `CoreTelemetry.xcodeproj` and select the shared `CoreTelemetry` scheme. There are no external package-resolution steps.
+Open `OpenNativeMonitor.xcodeproj` and select the shared `OpenNative Monitor` scheme. There are no external package-resolution steps.
 
 | Path under `Source/` | Responsibility |
 | --- | --- |
@@ -22,3 +22,15 @@ Open `CoreTelemetry.xcodeproj` and select the shared `CoreTelemetry` scheme. The
 Monitoring uses monotonic time for counter differences and wall time for historical display. Baselines reset on sample discontinuities. Hardware records use Celsius, watts and RPM, rates are derived from consecutive valid samples, and optional fields carry missing or unsupported readings through the UI and reports. A diagnostic rule records its threshold and evidence. Associated processes are observations.
 
 Storage and preferences keep the existing software identity for compatibility. The app's capture lease is located next to the database and serves both brands. Internal legacy identifiers and executable recognition are documented in the [installation guide](../INSTALL.md#upgrade-uninstall-and-rollback).
+
+## App icon
+
+Xcode builds the macOS AppIcon set in `Source/Resources/Assets.xcassets`. Use a square PNG of at least 1024 px with a transparent outer margin. The generator scales the supplied artwork to standard macOS sizes. It keeps the image's alpha and does not crop or reinterpret the artwork.
+
+```bash
+icon_tool_dir="$(mktemp -d)"
+swiftc Source/Utilities/OpenNativeBrand.swift scripts/GenerateIcon.swift -o "$icon_tool_dir/generate-icon"
+"$icon_tool_dir/generate-icon" Source/Resources/Assets.xcassets/AppIcon.appiconset AppIcon-source.png
+```
+
+Review the resulting artwork, regenerate the README icon preview and rebuild the app and DMG after replacing the source.
