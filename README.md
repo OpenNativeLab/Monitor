@@ -4,11 +4,11 @@
 
 [简体中文](README_CN.md) · [Install](docs/INSTALL.md) · [User guide](docs/USER_GUIDE.md) · [FAQ](docs/FAQ.md) · [Privacy](PRIVACY.md) · [Release notes](docs/RELEASE_NOTES.md)
 
-OpenNative Monitor is a native macOS system monitor prepared by OpenNativeLab for open-source release. It is free, runs locally, and has no ads or subscription. Open its menu bar item for live metrics, use the full dashboard to review historical data and diagnostics, or keep the Mini Monitor on screen. All three views share one sampler.
+OpenNative Monitor is a free macOS system monitor from OpenNativeLab. See live metrics in the menu bar, review history and diagnostics in the full dashboard, or keep the Mini Monitor on screen. All three views share one sampler. The app runs locally and has no ads or subscription.
 
 ![OpenNative Monitor menu bar dashboard with synthetic demo data](docs/images/menu-dashboard.png)
 
-*The documentation screenshots are offscreen renders of the app views with synthetic data. Live monitoring uses data read on your Mac.*
+*Application views rendered offscreen with synthetic sample data. The running app reads live metrics on your Mac.*
 
 [English](docs/images/menu-dashboard.png) · [简体中文](docs/images/menu-dashboard-zh-Hans.png) · [繁體中文](docs/images/menu-dashboard-zh-Hant.png) · [한국어](docs/images/menu-dashboard-ko.png) · [日本語](docs/images/menu-dashboard-ja.png)
 
@@ -40,11 +40,15 @@ Hardware interfaces may change with macOS. CPU temperature averages validated se
 
 [Download and install the DMG](docs/INSTALL.md#option-a-installing-from-the-dmg) or [build from source](docs/INSTALL.md#option-b-one-command-with-xcode). The candidate app is locally ad hoc signed. A downloaded DMG may encounter Gatekeeper restrictions. Building locally from reviewed source is available as an alternative.
 
-## Performance and privacy
+## Permissions and privacy
 
-Compare the same workload and sample cadence across three windows-closed, panel-open and windows-closed phases. Record elapsed time, CPU as a percentage of one logical core, memory footprint and sample counts. Offscreen rendering and desktop interaction have different costs. This branding and packaging pass reused the baseline performance evidence and ran targeted regressions.
+Ordinary monitoring runs under your user account. Hardware availability depends on macOS and the model. Some sensors use private interfaces, and unavailable readings are shown as unavailable. Notifications require permission when enabled, and launch at login is optional.
 
-Monitoring and storage stay on your Mac. No analytics upload or external services are required. The optional launch-at-login setting remains user-controlled. See the [privacy details](PRIVACY.md).
+Monitoring history stays on your Mac. The app includes no analytics upload. See the [privacy details](PRIVACY.md) and [metric sources and limitations](docs/ARCHITECTURE.md).
+
+## Feedback
+
+Use the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md) or the [feature request template](.github/ISSUE_TEMPLATE/feature_request.md). See [security reporting](SECURITY.md) for suspected vulnerabilities.
 
 ## Release status
 

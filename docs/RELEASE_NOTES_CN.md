@@ -4,7 +4,7 @@
 
 各窗口复用正式彩色 AppIcon。顶部菜单栏默认显示带括号的单色 N 和带标签的 CPU、GPU、RAM，并固定显示宽度。保留既有显示模式及选择。
 
-安装包为 Apple Silicon（arm64），工程部署目标为 macOS 13 或更新。候选版继续使用原偏好设置域和 SQLite 路径，启动前请退出旧版。[安装、升级及回退](INSTALL_CN.md)。
+安装包为 Apple Silicon（arm64），工程部署目标为 macOS 13 或更新。候选版继续使用原偏好设置域和 SQLite 路径，启动前请退出旧版。安装、升级及回退见源码目录中的 `docs/INSTALL_CN.md`。
 
 应用使用本地 Ad Hoc 签名，未经 Developer ID 签名或 Apple 公证。通过网络下载的应用可能被 Gatekeeper 阻止。此时可以从审阅后的源码在本机编译。传感器支持随芯片、机型和 macOS 版本变化。核对版本和安装包附带的 SHA-256。
 

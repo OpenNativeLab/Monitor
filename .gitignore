@@ -30,6 +30,9 @@ xcuserdata/
 *-shm
 *.log
 *.trace
+*.ips
+*.crash
+*.dmp
 *.tsv
 *.bak
 *.zip
@@ -37,6 +40,8 @@ xcuserdata/
 .env.*
 *.pem
 *.p12
+*.pfx
+*.p8
 *.key
 *.mobileprovision
 *.provisionprofile

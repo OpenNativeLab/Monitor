@@ -4,7 +4,7 @@ Local release candidate based on the frozen v1.7 Build 8 monitor. This build upd
 
 Internal windows reuse the bundled color AppIcon. The menu bar defaults to a monochrome bracketed N and labeled CPU, GPU and RAM readings with stable spacing. Existing display modes and selections remain available.
 
-The archive is for Apple Silicon (arm64) and targets macOS 13 or newer. The original preferences domain and SQLite path remain in use. Quit any earlier copy before opening this candidate. [Installation and rollback](INSTALL.md).
+The archive is for Apple Silicon (arm64) and targets macOS 13 or newer. The original preferences domain and SQLite path remain in use. Quit any earlier copy before opening this candidate. Installation and rollback are documented in `docs/INSTALL.md` in the source repository.
 
 The app is signed locally with an ad hoc identity. It has no Developer ID signature or Apple notarization. For downloaded copies, Gatekeeper may block launch. Building the source locally is an alternative. Sensor support varies by Apple Silicon model and macOS version. The version and SHA-256 should match the accompanying manifest.
 
